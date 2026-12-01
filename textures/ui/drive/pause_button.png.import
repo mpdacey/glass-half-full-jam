@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfs7rh3h5hxif"
-path="res://.godot/imported/base.png-50cb009f1391ccbd4e4a622e0a26bbf3.ctex"
+uid="uid://57cpm8j7toh7"
+path="res://.godot/imported/pause_button.png-de00dadae1f4ac95d7f88805471c5985.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/drive_ui/base.png"
-dest_files=["res://.godot/imported/base.png-50cb009f1391ccbd4e4a622e0a26bbf3.ctex"]
+source_file="res://textures/ui/drive/pause_button.png"
+dest_files=["res://.godot/imported/pause_button.png-de00dadae1f4ac95d7f88805471c5985.ctex"]
 
 [params]
 

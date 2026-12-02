@@ -254,25 +254,13 @@ tracks/20/keys = {
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
-tracks/21/type = "value"
+tracks/21/type = "method"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath("../UI/DriveHUD/Root/PauseButtonRoot/PauseButtonParent/PauseButton:disabled")
+tracks/21/path = NodePath("GameoverAudio/SizzleLoop")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/22/type = "method"
-tracks/22/imported = false
-tracks/22/enabled = true
-tracks/22/path = NodePath("GameoverAudio/SizzleLoop")
-tracks/22/interp = 1
-tracks/22/loop_wrap = true
-tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -280,87 +268,101 @@ tracks/22/keys = {
 "method": &"stop"
 }]
 }
-tracks/23/type = "value"
-tracks/23/imported = false
-tracks/23/enabled = true
-tracks/23/path = NodePath("../UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset/GameoverCamera3D:fov")
-tracks/23/interp = 1
-tracks/23/loop_wrap = true
-tracks/23/keys = {
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset/GameoverCamera3D:fov")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [50.0]
 }
-tracks/24/type = "bezier"
-tracks/24/imported = false
-tracks/24/enabled = true
-tracks/24/path = NodePath("../UI/GameoverLayer/QuitOverlayColorRect:color:a")
-tracks/24/interp = 1
-tracks/24/loop_wrap = true
-tracks/24/keys = {
+tracks/23/type = "bezier"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../UI/GameoverLayer/QuitOverlayColorRect:color:a")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton:disabled")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton:disabled")
+tracks/25/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:disabled")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
-tracks/26/type = "value"
+tracks/26/type = "bezier"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:disabled")
+tracks/26/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:modulate:a")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/27/type = "bezier"
-tracks/27/imported = false
-tracks/27/enabled = true
-tracks/27/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:modulate:a")
-tracks/27/interp = 1
-tracks/27/loop_wrap = true
-tracks/27/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../UI/GameoverLayer/LivesUI/LivesCanvasModulate:color")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 tracks/28/type = "value"
 tracks/28/imported = false
 tracks/28/enabled = true
-tracks/28/path = NodePath("../UI/GameoverLayer/LivesUI/LivesCanvasModulate:color")
+tracks/28/path = NodePath("../Player/CameraFollower/MainCamera3D:far")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 0)]
+"values": [180.0]
 }
-tracks/29/type = "value"
+tracks/29/type = "method"
 tracks/29/imported = false
 tracks/29/enabled = true
-tracks/29/path = NodePath("../Player/CameraFollower/MainCamera3D:far")
+tracks/29/path = NodePath("../UI/DriveHUD")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [180.0]
+"values": [{
+"args": [&"pause_disabled", false],
+"method": &"emit_signal"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_1hi4a"]
@@ -801,45 +803,33 @@ tracks/31/keys = {
 tracks/32/type = "value"
 tracks/32/imported = false
 tracks/32/enabled = true
-tracks/32/path = NodePath("../UI/DriveHUD/Root/PauseButtonRoot/PauseButtonParent/PauseButton:disabled")
+tracks/32/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:disabled")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/33/type = "value"
-tracks/33/imported = false
-tracks/33/enabled = true
-tracks/33/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:disabled")
-tracks/33/interp = 1
-tracks/33/loop_wrap = true
-tracks/33/keys = {
 "times": PackedFloat32Array(0, 2.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
 }
-tracks/34/type = "bezier"
-tracks/34/imported = false
-tracks/34/enabled = true
-tracks/34/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:modulate:a")
-tracks/34/interp = 1
-tracks/34/loop_wrap = true
-tracks/34/keys = {
+tracks/33/type = "bezier"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton:modulate:a")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
 "handle_modes": PackedInt32Array(0, 0),
 "points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.13424873, 0.16666667, 0, 0),
 "times": PackedFloat32Array(2.1, 2.9054923)
 }
-tracks/35/type = "method"
-tracks/35/imported = false
-tracks/35/enabled = true
-tracks/35/path = NodePath("MainGameoverPlayer/CallableOnConnectionExecuter")
-tracks/35/interp = 1
-tracks/35/loop_wrap = true
-tracks/35/keys = {
+tracks/34/type = "method"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("MainGameoverPlayer/CallableOnConnectionExecuter")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
 "times": PackedFloat32Array(2),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -847,30 +837,44 @@ tracks/35/keys = {
 "method": &"execute_method_on_connection_by_node"
 }]
 }
-tracks/36/type = "value"
-tracks/36/imported = false
-tracks/36/enabled = true
-tracks/36/path = NodePath("../UI/GameoverLayer/TryAgainLabel:modulate")
-tracks/36/interp = 1
-tracks/36/loop_wrap = true
-tracks/36/keys = {
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("../UI/GameoverLayer/TryAgainLabel:modulate")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/36/type = "method"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("HighscoreSubmitter")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_gameover"
+}]
+}
 tracks/37/type = "method"
 tracks/37/imported = false
 tracks/37/enabled = true
-tracks/37/path = NodePath("HighscoreSubmitter")
+tracks/37/path = NodePath("../UI/DriveHUD")
 tracks/37/interp = 1
 tracks/37/loop_wrap = true
 tracks/37/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [],
-"method": &"_on_gameover"
+"args": [&"pause_disabled", true],
+"method": &"emit_signal"
 }]
 }
 

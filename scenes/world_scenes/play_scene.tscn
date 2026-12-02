@@ -37,9 +37,7 @@
 [ext_resource type="Script" uid="uid://dpbbwesnmyu7e" path="res://scripts/music_manager.gd" id="26_xbx4t"]
 [ext_resource type="Script" uid="uid://b7dimn244b6j7" path="res://scripts/reset_handler.gd" id="27_deyf2"]
 [ext_resource type="Script" uid="uid://di2puqxd3k4wu" path="res://scripts/fuel_placement_controller.gd" id="27_x2qcq"]
-[ext_resource type="Shader" uid="uid://7sfyxlr738lf" path="res://shader/odometer_shader.gdshader" id="29_0gf1i"]
 [ext_resource type="PackedScene" uid="uid://b67sj3e8sr1yb" path="res://scenes/ui/drive_hud.tscn" id="29_7m3n2"]
-[ext_resource type="Texture2D" uid="uid://cph7yiesffh3n" path="res://textures/ui/drive/odometer_wheel.png" id="30_q6ljc"]
 [ext_resource type="PackedScene" uid="uid://ehjl5dkja5qi" path="res://scenes/obstacles/traffic/police_cruiser.tscn" id="33_7m3n2"]
 [ext_resource type="Script" uid="uid://42ah5w3n1b" path="res://scripts/platform_dependant_text_setter.gd" id="33_wjfxh"]
 [ext_resource type="Script" uid="uid://cwohlwohbk02d" path="res://scripts/highscore_label_ui_controller.gd" id="34_1b2ky"]
@@ -216,24 +214,10 @@ tracks/9/keys = {
 tracks/10/type = "method"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("UI/DriveHUD/DisplayAnimator")
+tracks/10/path = NodePath("Player/PlayerVehicle/CarNoises/EngineAudioPlayer")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [&"show", -1, 1.0, false],
-"method": &"play"
-}]
-}
-tracks/11/type = "method"
-tracks/11/imported = false
-tracks/11/enabled = true
-tracks/11/path = NodePath("Player/PlayerVehicle/CarNoises/EngineAudioPlayer")
-tracks/11/interp = 1
-tracks/11/loop_wrap = true
-tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -241,10 +225,24 @@ tracks/11/keys = {
 "method": &"play"
 }]
 }
+tracks/11/type = "method"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Player/PlayerVehicle")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"reset"
+}]
+}
 tracks/12/type = "method"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Player/PlayerVehicle")
+tracks/12/path = NodePath("PlaySceneResetter/TerrainResetEmitter")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -252,13 +250,13 @@ tracks/12/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"reset"
+"method": &"emit_global_signal"
 }]
 }
 tracks/13/type = "method"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("PlaySceneResetter/TerrainResetEmitter")
+tracks/13/path = NodePath("Player/FuelController")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -266,27 +264,25 @@ tracks/13/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"emit_global_signal"
+"method": &"reset"
 }]
 }
-tracks/14/type = "method"
+tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Player/FuelController")
+tracks/14/path = NodePath("UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer/TravelledHighscoreDaily:visible")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"reset"
-}]
+"update": 1,
+"values": [false]
 }
 tracks/15/type = "method"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("UI/DriveHUD/Root/Odometer")
+tracks/15/path = NodePath("Interactables/HighscoreGatesManager")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -294,25 +290,27 @@ tracks/15/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"reset_odometer"
+"method": &"recall_scores"
 }]
 }
-tracks/16/type = "value"
+tracks/16/type = "method"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer/TravelledHighscoreDaily:visible")
+tracks/16/path = NodePath("UI/DriveHUD")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"values": [{
+"args": [&"pause_disabled", false],
+"method": &"emit_signal"
+}]
 }
 tracks/17/type = "method"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("Interactables/HighscoreGatesManager")
+tracks/17/path = NodePath("UI/DriveHUD")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
@@ -320,7 +318,7 @@ tracks/17/keys = {
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
-"method": &"recall_scores"
+"method": &"display"
 }]
 }
 
@@ -699,11 +697,6 @@ _data = {
 &"dressing": SubResource("Animation_7iuxc")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ssu4d"]
-resource_local_to_scene = true
-shader = ExtResource("29_0gf1i")
-shader_parameter/numbers = ExtResource("30_q6ljc")
-
 [sub_resource type="Environment" id="Environment_6wevv"]
 background_mode = 1
 ambient_light_source = 2
@@ -872,6 +865,9 @@ metadata/_custom_type_script = "uid://lu4gei6pype6"
 transform = Transform3D(0.99939084, 0.034899496, 0, -0.034899496, 0.99939084, 0, 0, 0, 1, 0, -0.1, 0)
 surface_transition_time = 0.3
 release_tilt_speed = 1.9
+
+[node name="SedanSports" parent="Player/PlayerVehicle" index="0" unique_id=733151807]
+transform = Transform3D(-4.3711392e-08, 0, 1, 0, 1.0000001, 0, -1.0000001, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="PlayerClickboxArea" type="Area3D" parent="Player/PlayerVehicle" unique_id=373919953]
 collision_layer = 8
@@ -1109,24 +1105,6 @@ highscore_type = 1
 
 [node name="DriveHUD" parent="UI" unique_id=1229058800 instance=ExtResource("29_7m3n2")]
 visible = false
-
-[node name="TenThousandsTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="0" unique_id=53849460]
-material = SubResource("ShaderMaterial_ssu4d")
-
-[node name="ThousandsTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="1" unique_id=463500733]
-material = SubResource("ShaderMaterial_ssu4d")
-
-[node name="HundredsTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="2" unique_id=388083865]
-material = SubResource("ShaderMaterial_ssu4d")
-
-[node name="TensTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="3" unique_id=299396907]
-material = SubResource("ShaderMaterial_ssu4d")
-
-[node name="OnesTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="4" unique_id=970582872]
-material = SubResource("ShaderMaterial_ssu4d")
-
-[node name="TenthsTexture" parent="UI/DriveHUD/Root/Odometer" parent_id_path=PackedInt32Array(1229058800, 1962558077) index="5" unique_id=696806195]
-material = SubResource("ShaderMaterial_ssu4d")
 
 [node name="PauseMenu" parent="UI" unique_id=1525170821 instance=ExtResource("23_4nao0")]
 visible = false
@@ -1455,9 +1433,8 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/PlayerVehicle/PlayerHitboxArea" method="_on_engine_state_changed"]
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/PlayerVehicle/CarNoises/EngineAudioPlayer" method="_on_engine_state_changed"]
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/DriveController" method="_on_engine_state_changed"]
-[connection signal="fuel_amount_updated" from="Player/FuelController" to="UI/DriveHUD/Root/FuelNeedle" method="_on_fuel_amount_updated"]
-[connection signal="fuel_amount_updated" from="Player/FuelController" to="UI/DriveHUD/Root/Warnings" method="_on_fuel_amount_updated"]
-[connection signal="distance_traveled" from="Player/DriveController" to="UI/DriveHUD/Root/Odometer" method="update_odometer"]
+[connection signal="fuel_amount_updated" from="Player/FuelController" to="UI/DriveHUD" method="_on_fuel_amount_updated"]
+[connection signal="distance_traveled" from="Player/DriveController" to="UI/DriveHUD" method="_on_distance_traveled"]
 [connection signal="distance_traveled" from="Player/DriveController" to="UI/GameoverLayer/OdometerUpdater" method="update_odometer" binds= [false]]
 [connection signal="speed_scale_updated" from="Player/DriveController" to="Player/DriveController/SpeedUpdatedEmitter" method="emit_global_signal_with_value"]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Player/PlayerVehicle/CarNoises/FuelCollectedAudioPlayer" method="play"]
@@ -1474,11 +1451,11 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="click_detected" from="Player/PlayerClickHandler" to="Player/PlayerVehicle/CarNoises/HornAudioPlayer" method="play"]
 [connection signal="click_detected" from="Player/PlayerClickHandler" to="GameoverNodes/ResetHandler" method="request_reset"]
 [connection signal="overflow_imminent" from="Player/OverflowWarningController" to="Interactables/FuelLanePath/FuelLanePathFollower/FuelWarningController" method="play_warning"]
-[connection signal="overflow_imminent" from="Player/OverflowWarningController" to="UI/DriveHUD/Root/Warnings/OverflowWarning" method="show"]
 [connection signal="overflow_imminent" from="Player/OverflowWarningController" to="Player/PlayerVehicle/PlayerHitboxArea/PlayerHitboxUnderflow" method="set_disabled" binds= [true]]
+[connection signal="overflow_imminent" from="Player/OverflowWarningController" to="UI/DriveHUD" method="_set_overflow_warning_status" binds= [true]]
 [connection signal="overflow_safe" from="Player/OverflowWarningController" to="Interactables/FuelLanePath/FuelLanePathFollower/FuelWarningController" method="stop_warning"]
-[connection signal="overflow_safe" from="Player/OverflowWarningController" to="UI/DriveHUD/Root/Warnings/OverflowWarning" method="hide"]
 [connection signal="overflow_safe" from="Player/OverflowWarningController" to="Player/PlayerVehicle/PlayerHitboxArea/PlayerHitboxUnderflow" method="set_disabled" binds= [false]]
+[connection signal="overflow_safe" from="Player/OverflowWarningController" to="UI/DriveHUD" method="_set_overflow_warning_status" binds= [false]]
 [connection signal="area_exited" from="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementArea" to="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" method="place_next_canister" unbinds=1]
 [connection signal="next_canister_placed" from="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" to="Player/OverflowWarningController" method="record_new_values"]
 [connection signal="next_canister_placed" from="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" to="Player/PlayerVehicle/PlayerHitboxArea" method="set_monitoring" flags=3 binds= [true]]
@@ -1489,8 +1466,8 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/AllTimeHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 2]]
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/WeeklyHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 1]]
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/DailyHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 0]]
-[connection signal="pressed" from="UI/DriveHUD/Root/PauseButtonRoot/PauseButtonParent/PauseButton" to="UI/PauseMenu" method="show"]
-[connection signal="hidden" from="UI/PauseMenu/PlaySceneVisibilityListener" to="UI/DriveHUD/DisplayAnimator" method="play" binds= ["show"]]
+[connection signal="pause_requested" from="UI/DriveHUD" to="UI/PauseMenu" method="show"]
+[connection signal="hidden" from="UI/PauseMenu/PlaySceneVisibilityListener" to="UI/DriveHUD" method="display"]
 [connection signal="ready" from="UI/GameoverLayer" to="UI/GameoverLayer" method="hide"]
 [connection signal="pressed" from="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton" to="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton/SpendLifeRequestEmitter" method="emit_global_signal"]
 [connection signal="button_down" from="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" to="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" method="set_self_modulate" binds= [Color(0.53, 0.53, 0.53, 1)]]
@@ -1505,4 +1482,3 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 
 [editable path="Player/PlayerVehicle"]
 [editable path="Player/PlayerVehicle/fuel-canister"]
-[editable path="UI/DriveHUD"]

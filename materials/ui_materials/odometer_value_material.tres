@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://0btiwkdgpq5e"]
 
 [ext_resource type="Shader" uid="uid://7sfyxlr738lf" path="res://shader/odometer_shader.gdshader" id="1_be8o3"]
-[ext_resource type="Texture2D" uid="uid://cph7yiesffh3n" path="res://textures/drive_ui/odometer_wheel.png" id="2_2v2ue"]
+[ext_resource type="Texture2D" uid="uid://cph7yiesffh3n" path="res://textures/ui/drive/odometer_wheel.png" id="2_2v2ue"]
 
 [resource]
 resource_local_to_scene = true

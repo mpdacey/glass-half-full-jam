@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cph7yiesffh3n"
-path="res://.godot/imported/odometer_wheel.png-b9b62bc2319c79ae22f91e03d6c35ea6.ctex"
+uid="uid://cq2drm0ppl026"
+path="res://.godot/imported/needle.svg-b4e4be21d79ac364a5ed9350e48d00b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/drive_ui/odometer_wheel.png"
-dest_files=["res://.godot/imported/odometer_wheel.png-b9b62bc2319c79ae22f91e03d6c35ea6.ctex"]
+source_file="res://textures/ui/drive/needle.svg"
+dest_files=["res://.godot/imported/needle.svg-b4e4be21d79ac364a5ed9350e48d00b1.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=6.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

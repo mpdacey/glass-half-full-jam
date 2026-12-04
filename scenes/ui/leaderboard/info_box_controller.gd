@@ -1,3 +1,4 @@
+@tool
 extends CanvasLayer
 class_name InfoBoxController
 
@@ -15,6 +16,15 @@ const ANIMATION_HIDE_KEY = &"hide"
 @export var action_button: Button
 @export var dismiss_button: Button
 @export var animator: AnimationPlayer
+
+@export_group("Debug")
+@export var test_content: InfoBoxContentsResource: 
+	set(value):
+		set_content(value)
+		display_info_box()
+@export_tool_button("Clear Content") var clear_content: Callable = func () -> void:
+	dismiss_info_box()
+	set_content(InfoBoxContentsResource.new())
 
 func _enter_tree() -> void:
 	_assign_content_metadata()

@@ -38,6 +38,7 @@
 [ext_resource type="Script" uid="uid://b7dimn244b6j7" path="res://scripts/reset_handler.gd" id="27_deyf2"]
 [ext_resource type="Script" uid="uid://di2puqxd3k4wu" path="res://scripts/fuel_placement_controller.gd" id="27_x2qcq"]
 [ext_resource type="PackedScene" uid="uid://b67sj3e8sr1yb" path="res://scenes/ui/drive_hud.tscn" id="29_7m3n2"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="31_1b2ky"]
 [ext_resource type="PackedScene" uid="uid://ehjl5dkja5qi" path="res://scenes/obstacles/traffic/police_cruiser.tscn" id="33_7m3n2"]
 [ext_resource type="Script" uid="uid://42ah5w3n1b" path="res://scripts/platform_dependant_text_setter.gd" id="33_wjfxh"]
 [ext_resource type="Script" uid="uid://cwohlwohbk02d" path="res://scripts/highscore_label_ui_controller.gd" id="34_1b2ky"]
@@ -270,7 +271,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer/TravelledHighscoreDaily:visible")
+tracks/14/path = NodePath("UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledHighscoreLabelContainer/TravelledHighscoreDaily:visible")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -702,19 +703,19 @@ background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(0.30588236, 0.7019608, 0.78039217, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e2ik"]
+atlas = ExtResource("36_b3xk2")
+region = Rect2(7000, 2000, 370, 370)
+
 [sub_resource type="LabelSettings" id="LabelSettings_01n6w"]
 font = ExtResource("22_1b2ky")
-font_size = 64
+font_size = 123
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Theme" id="Theme_wjfxh"]
-RichTextLabel/font_sizes/normal_font_size = 48
+RichTextLabel/font_sizes/normal_font_size = 64
 RichTextLabel/fonts/normal_font = ExtResource("22_1b2ky")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4e2ik"]
-atlas = ExtResource("36_b3xk2")
-region = Rect2(7000, 2000, 370, 370)
 
 [sub_resource type="Animation" id="Animation_dwlll"]
 length = 0.001
@@ -1114,7 +1115,6 @@ script = ExtResource("24_dfpoj")
 metadata/_custom_type_script = "uid://ydy2ddfw32k0"
 
 [node name="GameoverLayer" type="CanvasLayer" parent="UI" unique_id=2146206455]
-visible = false
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="UI/GameoverLayer" unique_id=509806655]
 modulate = Color(1, 1, 1, 0)
@@ -1129,7 +1129,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="UI/GameoverLayer/SubViewportContainer" unique_id=277981725]
 handle_input_locally = false
 size = Vector2i(1080, 2280)
-render_target_update_mode = 0
+render_target_update_mode = 4
 
 [node name="CarFollowerOffset" type="Node3D" parent="UI/GameoverLayer/SubViewportContainer/SubViewport" unique_id=1932524362]
 
@@ -1143,7 +1143,6 @@ near = 6.0
 far = 120.0
 
 [node name="QuitOverlayColorRect" type="ColorRect" parent="UI/GameoverLayer" unique_id=330486009]
-visible = false
 z_index = 5
 anchors_preset = 15
 anchor_right = 1.0
@@ -1162,33 +1161,61 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TravelledVBoxContainer" type="VBoxContainer" parent="UI/GameoverLayer" unique_id=1288853963]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -309.5
-offset_top = 225.0
-offset_right = 309.5
-offset_bottom = 485.0
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="UI/GameoverLayer" unique_id=1792183852]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(1.45, 1.45)
-pivot_offset = Vector2(309.5, 0)
+grow_vertical = 2
+script = ExtResource("31_1b2ky")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
 
-[node name="GameOverMessage" type="Label" parent="UI/GameoverLayer/TravelledVBoxContainer" unique_id=1387537170]
+[node name="MarginContainer" type="MarginContainer" parent="UI/GameoverLayer/SafeDisplayMarginController" unique_id=1800684805]
 layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 360
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer" unique_id=1454794079]
+layout_mode = 2
+theme_override_constants/separation = 48
+
+[node name="ReturnToMenuButton" type="TextureButton" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer" unique_id=510791658]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(112, 120)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = SubResource("AtlasTexture_4e2ik")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AndroidBackListener" type="Node" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" unique_id=1381428088]
+script = ExtResource("36_brhdo")
+metadata/_custom_type_script = "uid://cbw3hbbcrgafd"
+
+[node name="TravelledVBoxContainer" type="VBoxContainer" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer" unique_id=1288853963]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="GameOverMessage" type="Label" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer" unique_id=1387537170]
+layout_mode = 2
+text = "You ran out of fuel"
 label_settings = ExtResource("21_p8ryb")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TravelledTitle" type="Label" parent="UI/GameoverLayer/TravelledVBoxContainer" unique_id=676751652]
+[node name="TravelledTitle" type="Label" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer" unique_id=676751652]
 layout_mode = 2
 text = "Kilometres Travelled"
 label_settings = ExtResource("21_p8ryb")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TravelledValue" type="Label" parent="UI/GameoverLayer/TravelledVBoxContainer" unique_id=1510849750]
+[node name="TravelledValue" type="Label" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer" unique_id=1510849750]
 layout_mode = 2
 theme_override_font_sizes/font_size = 65
 text = "0.0"
@@ -1196,7 +1223,12 @@ label_settings = SubResource("LabelSettings_01n6w")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="TravelledHighscoreLabelContainer" type="Control" parent="UI/GameoverLayer/TravelledVBoxContainer" unique_id=1652530727 node_paths=PackedStringArray("labels")]
+[node name="OdometerUpdater" type="Node" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledValue" unique_id=919485795 node_paths=PackedStringArray("odometer_value_label")]
+script = ExtResource("23_0gf1i")
+odometer_value_label = NodePath("..")
+metadata/_custom_type_script = "uid://nw184rqgi02f"
+
+[node name="TravelledHighscoreLabelContainer" type="MarginContainer" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer" unique_id=67911019 node_paths=PackedStringArray("labels")]
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("34_1b2ky")
@@ -1206,73 +1238,52 @@ labels = {
 2: NodePath("TravelledHighscoreAllTime")
 }
 
-[node name="TravelledHighscoreDaily" type="RichTextLabel" parent="UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=1880624823]
+[node name="TravelledHighscoreDaily" type="RichTextLabel" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=1880624823]
 visible = false
 custom_minimum_size = Vector2(0, 50)
-layout_mode = 0
-offset_right = 619.0
-offset_bottom = 63.0
+layout_mode = 2
 theme = SubResource("Theme_wjfxh")
 bbcode_enabled = true
 text = "[pulse color=lime][wave amp=50.0 freq=2.0 connected=1]New Daily Highscore![/wave][/pulse]"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="TravelledHighscoreWeekly" type="RichTextLabel" parent="UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=762545327]
+[node name="TravelledHighscoreWeekly" type="RichTextLabel" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=762545327]
 visible = false
 custom_minimum_size = Vector2(0, 50)
-layout_mode = 0
-offset_right = 619.0
-offset_bottom = 63.0
+layout_mode = 2
 theme = SubResource("Theme_wjfxh")
 bbcode_enabled = true
 text = "[pulse color=cyan][wave amp=50.0 freq=2.0 connected=1]New Weekly Highscore![/wave][/pulse]"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="TravelledHighscoreAllTime" type="RichTextLabel" parent="UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=1008435301]
+[node name="TravelledHighscoreAllTime" type="RichTextLabel" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" unique_id=1008435301]
 visible = false
 custom_minimum_size = Vector2(0, 50)
-layout_mode = 0
-offset_right = 619.0
-offset_bottom = 63.0
+layout_mode = 2
 theme = SubResource("Theme_wjfxh")
 bbcode_enabled = true
 text = "[pulse color=gold][wave amp=50.0 freq=2.0 connected=1]New All Time Highscore![/wave][/pulse]"
 fit_content = true
 horizontal_alignment = 1
 
-[node name="OdometerUpdater" type="Node" parent="UI/GameoverLayer" unique_id=919485795 node_paths=PackedStringArray("odometer_value_label")]
-script = ExtResource("23_0gf1i")
-odometer_value_label = NodePath("../TravelledVBoxContainer/TravelledValue")
-metadata/_custom_type_script = "uid://nw184rqgi02f"
-
-[node name="TryAgainLabel" type="Label" parent="UI/GameoverLayer" unique_id=348077889]
+[node name="TryAgainLabel" type="Label" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer" unique_id=348077889]
 modulate = Color(1, 1, 1, 0)
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -485.0
-offset_top = -358.0
-offset_right = 268.0
-offset_bottom = -274.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(1.29, 1.29)
+layout_mode = 2
+size_flags_vertical = 8
 text = "Tap to try again"
 label_settings = ExtResource("21_p8ryb")
 horizontal_alignment = 1
 language = "en_AU"
 
-[node name="PlatformDependantTextSetter" type="Node" parent="UI/GameoverLayer/TryAgainLabel" unique_id=1818931865]
+[node name="PlatformDependantTextSetter" type="Node" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/TryAgainLabel" unique_id=1818931865]
 script = ExtResource("33_wjfxh")
 mobile_text = "Tap to try again"
 desktop_text = "Click to try again"
 metadata/_custom_type_script = "uid://42ah5w3n1b"
 
-[node name="GameoverCanvasModulate" type="CanvasModulate" parent="UI/GameoverLayer" unique_id=67122452]
+[node name="GameoverCanvasModulate" type="CanvasModulate" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer" unique_id=67122452]
 
 [node name="TryAgainButtonRegion" type="MarginContainer" parent="UI/GameoverLayer" unique_id=1893923243]
 anchors_preset = 15
@@ -1298,28 +1309,6 @@ disabled = true
 script = ExtResource("12_dyabf")
 global_signal_name = &"spend_life_requested"
 metadata/_custom_type_script = "uid://lu4gei6pype6"
-
-[node name="Control" type="Control" parent="UI/GameoverLayer/TryAgainButtonRegion" unique_id=1698924731]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
-
-[node name="ReturnToMenuButton" type="TextureButton" parent="UI/GameoverLayer/TryAgainButtonRegion/Control" unique_id=510791658]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 0
-offset_left = -16.0
-offset_top = -48.0
-offset_right = 96.0
-offset_bottom = 72.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture_normal = SubResource("AtlasTexture_4e2ik")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="AndroidBackListener" type="Node" parent="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" unique_id=1381428088]
-script = ExtResource("36_brhdo")
-metadata/_custom_type_script = "uid://cbw3hbbcrgafd"
 
 [node name="LivesUI" parent="UI/GameoverLayer" unique_id=2039307237 instance=ExtResource("37_b3xk2")]
 
@@ -1425,9 +1414,9 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="area_entered" from="Player/PlayerVehicle/PlayerHurtboxArea" to="Player/PlayerCollisionController" method="_on_player_hurtbox_entered"]
 [connection signal="ready" from="Player/PlayerVehicle/CarNoises/TireScreechAudioPlayer" to="Player/PlayerVehicle/CarNoises/TireScreechAudioPlayer" method="_on_surface_type_changed" binds= [0]]
 [connection signal="camera_position_changed" from="Player/CameraFollower" to="UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset" method="set_position"]
-[connection signal="engine_overloads" from="Player/FuelController" to="UI/GameoverLayer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You overloaded on fuel"]]
+[connection signal="engine_overloads" from="Player/FuelController" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You overloaded on fuel"]]
 [connection signal="engine_overloads" from="Player/FuelController" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"gameover"]]
-[connection signal="engine_stalls" from="Player/FuelController" to="UI/GameoverLayer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You ran out of fuel"]]
+[connection signal="engine_stalls" from="Player/FuelController" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You ran out of fuel"]]
 [connection signal="engine_stalls" from="Player/FuelController" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"gameover"]]
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/PlayerVehicle/Exhausts/ExhaustController" method="_on_engine_state_changed"]
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/PlayerVehicle/PlayerHitboxArea" method="_on_engine_state_changed"]
@@ -1435,14 +1424,14 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="engine_state_changed" from="Player/FuelController" to="Player/DriveController" method="_on_engine_state_changed"]
 [connection signal="fuel_amount_updated" from="Player/FuelController" to="UI/DriveHUD" method="_on_fuel_amount_updated"]
 [connection signal="distance_traveled" from="Player/DriveController" to="UI/DriveHUD" method="_on_distance_traveled"]
-[connection signal="distance_traveled" from="Player/DriveController" to="UI/GameoverLayer/OdometerUpdater" method="update_odometer" binds= [false]]
+[connection signal="distance_traveled" from="Player/DriveController" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledValue/OdometerUpdater" method="update_odometer" binds= [false]]
 [connection signal="speed_scale_updated" from="Player/DriveController" to="Player/DriveController/SpeedUpdatedEmitter" method="emit_global_signal_with_value"]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Player/PlayerVehicle/CarNoises/FuelCollectedAudioPlayer" method="play"]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Player/FuelController" method="_on_fuel_collected"]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Interactables/FuelLanePath/FuelLanePathFollower/FuelWarningController" method="stop_warning"]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Player/PlayerVehicle/PlayerHitboxArea" method="set_monitoring" flags=3 binds= [false]]
 [connection signal="fuel_collected" from="Player/PlayerCollisionController" to="Player/PlayerVehicle/CollectionAnimationPlayer" method="play" binds= [&"collect_fuel"]]
-[connection signal="player_crashed" from="Player/PlayerCollisionController" to="UI/GameoverLayer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You crashed"]]
+[connection signal="player_crashed" from="Player/PlayerCollisionController" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/GameOverMessage" method="set_text" binds= ["You crashed"]]
 [connection signal="player_crashed" from="Player/PlayerCollisionController" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"gameover"]]
 [connection signal="road_type_changed" from="Player/SurfaceController" to="Player/PlayerVehicle" method="_on_surface_type_changed"]
 [connection signal="road_type_changed" from="Player/SurfaceController" to="Player/PlayerVehicle/OffRoadNodes/OffRoadVisualsController" method="_on_surface_type_changed"]
@@ -1461,18 +1450,18 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="next_canister_placed" from="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" to="Player/PlayerVehicle/PlayerHitboxArea" method="set_monitoring" flags=3 binds= [true]]
 [connection signal="ready" from="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" to="Interactables/FuelLanePath/FuelLanePathFollower/FuelPlacementController" method="place_next_canister"]
 [connection signal="global_signal_emitted_with_value" from="Interactables/TerrainDressingPlayer/TerrainSpeedListener" to="Interactables/TerrainDressingPlayer" method="set_speed_scale"]
-[connection signal="highscore_gate_popped" from="Interactables/HighscoreGatesManager" to="UI/GameoverLayer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" method="show_label"]
 [connection signal="highscore_gate_popped" from="Interactables/HighscoreGatesManager" to="UI/HighscoreConfettiUI" method="pop_confetti"]
+[connection signal="highscore_gate_popped" from="Interactables/HighscoreGatesManager" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/TravelledVBoxContainer/TravelledHighscoreLabelContainer" method="show_label"]
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/AllTimeHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 2]]
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/WeeklyHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 1]]
 [connection signal="confetti_triggered" from="Interactables/HighscoreGatesManager/DailyHighscoreGate" to="Interactables/HighscoreGatesManager" method="emit_signal" binds= [&"highscore_gate_popped", 0]]
 [connection signal="pause_requested" from="UI/DriveHUD" to="UI/PauseMenu" method="show"]
 [connection signal="hidden" from="UI/PauseMenu/PlaySceneVisibilityListener" to="UI/DriveHUD" method="display"]
 [connection signal="ready" from="UI/GameoverLayer" to="UI/GameoverLayer" method="hide"]
+[connection signal="button_down" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" method="set_self_modulate" binds= [Color(0.53, 0.53, 0.53, 1)]]
+[connection signal="button_up" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" method="set_self_modulate" binds= [Color(1, 1, 1, 1)]]
+[connection signal="pressed" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"quit"]]
 [connection signal="pressed" from="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton" to="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton/SpendLifeRequestEmitter" method="emit_global_signal"]
-[connection signal="button_down" from="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" to="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" method="set_self_modulate" binds= [Color(0.53, 0.53, 0.53, 1)]]
-[connection signal="button_up" from="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" to="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" method="set_self_modulate" binds= [Color(1, 1, 1, 1)]]
-[connection signal="pressed" from="UI/GameoverLayer/TryAgainButtonRegion/Control/ReturnToMenuButton" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"quit"]]
 [connection signal="open_shop_requested" from="UI/GameoverLayer/LivesUI" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"quit_to_shop"]]
 [connection signal="reset_called" from="GameoverNodes/ResetHandler" to="PlaySceneResetter" method="play" binds= [&"start"]]
 [connection signal="reset_requested" from="GameoverNodes/ResetHandler" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"retry"]]

@@ -2,6 +2,7 @@ extends MarginContainer
 class_name SafeDisplayMarginController
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if not (OS.has_feature("android") or OS.has_feature("ios")):
 		return
 	
@@ -9,7 +10,6 @@ func _ready() -> void:
 	
 	_apply_safe_margins()
 	get_viewport().size_changed.connect(_apply_safe_margins)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _apply_safe_margins() -> void:
 	var safe_area : Rect2i = DisplayServer.get_display_safe_area()

@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://douiqg5815mjs" path="res://resources/fonts/Tinos/Tinos-Bold.ttf" id="3_1rsoi"]
 [ext_resource type="StyleBox" uid="uid://b1ejw4y18ngll" path="res://scenes/ui/leaderboard/leaderboard_cover_panel_stylebox.tres" id="3_a7u1u"]
 [ext_resource type="ButtonGroup" uid="uid://btx4j1qk6x13e" path="res://scenes/ui/leaderboard/leaderboards_timespan_button_group.tres" id="3_u6w2y"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="4_132qw"]
 [ext_resource type="Script" uid="uid://cafyylq66psjo" path="res://addons/GodotPlayGameServices/scripts/leaderboards/leaderboards_client.gd" id="5_1y2m6"]
 [ext_resource type="Texture2D" uid="uid://cp2toi07bdpx" path="res://textures/flair_arrow_3.svg" id="5_tlust"]
 [ext_resource type="Script" uid="uid://cgcoppk14egd3" path="res://scenes/ui/leaderboard/between_leaderboard_controller.gd" id="6_7ik3k"]
@@ -93,7 +94,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ChangePagePanel:visible")
+tracks/0/path = NodePath(".:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -105,7 +106,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../ChangePagePanel:modulate")
+tracks/1/path = NodePath(".:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -117,7 +118,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../ChangePagePanel:z_index")
+tracks/2/path = NodePath(".:z_index")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -153,7 +154,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../ChangePagePanel:theme_override_styles/panel")
+tracks/5/path = NodePath(".:theme_override_styles/panel")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -177,7 +178,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../ChangePagePanel:offset_transform_scale")
+tracks/7/path = NodePath(".:offset_transform_scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -210,7 +211,7 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ChangePagePanel:visible")
+tracks/0/path = NodePath(".:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -222,7 +223,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../ChangePagePanel:modulate")
+tracks/1/path = NodePath(".:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -234,7 +235,7 @@ tracks/1/keys = {
 tracks/2/type = "method"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../ChangePagePanel/ChangePageAnimator/ScoreRequestEmitter")
+tracks/2/path = NodePath("ChangePageAnimator/ScoreRequestEmitter")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -248,7 +249,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../ChangePagePanel:z_index")
+tracks/3/path = NodePath(".:z_index")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -272,7 +273,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../ChangePagePanel:theme_override_styles/panel")
+tracks/5/path = NodePath(".:theme_override_styles/panel")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -296,7 +297,7 @@ tracks/6/keys = {
 tracks/7/type = "audio"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../../../../../LeaderboardSFXPlayer")
+tracks/7/path = NodePath("../../../../../../LeaderboardSFXPlayer")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -311,7 +312,7 @@ tracks/7/use_blend = true
 tracks/8/type = "bezier"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../ChangePagePanel:offset_transform_scale:x")
+tracks/8/path = NodePath(".:offset_transform_scale:x")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -327,7 +328,7 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ChangePagePanel:visible")
+tracks/0/path = NodePath(".:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -339,7 +340,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../ChangePagePanel:modulate")
+tracks/1/path = NodePath(".:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -351,7 +352,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../ChangePagePanel:z_index")
+tracks/2/path = NodePath(".:z_index")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -387,7 +388,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../ChangePagePanel:theme_override_styles/panel")
+tracks/5/path = NodePath(".:theme_override_styles/panel")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -411,7 +412,7 @@ tracks/6/keys = {
 tracks/7/type = "method"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../ChangePagePanel/ChangePageAnimator/ScoreRequestEmitter")
+tracks/7/path = NodePath("ChangePageAnimator/ScoreRequestEmitter")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -425,7 +426,7 @@ tracks/7/keys = {
 tracks/8/type = "audio"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../../../../../LeaderboardSFXPlayer")
+tracks/8/path = NodePath("../../../../../../LeaderboardSFXPlayer")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -451,7 +452,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("../ChangePagePanel:offset_transform_scale")
+tracks/10/path = NodePath(".:offset_transform_scale")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -870,9 +871,9 @@ _data = {
 
 [node name="LeaderboardsUI" type="CanvasLayer" unique_id=898753446 node_paths=PackedStringArray("entries_container", "scroll_container", "empty_collection_label", "book_animator")]
 script = ExtResource("1_1y2m6")
-entries_container = NodePath("LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll/EntriesVBox")
-scroll_container = NodePath("LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll")
-empty_collection_label = NodePath("LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EmptyListText")
+entries_container = NodePath("LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll/EntriesVBox")
+scroll_container = NodePath("LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll")
+empty_collection_label = NodePath("LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EmptyListText")
 book_animator = NodePath("CoverPanel/BookAnimator")
 
 [node name="LeaderboardsPanel" type="PanelContainer" parent="." unique_id=929719177]
@@ -885,25 +886,30 @@ mouse_filter = 1
 theme = ExtResource("2_7ik3k")
 theme_override_styles/panel = ExtResource("3_a7u1u")
 
-[node name="LeaderboardsVBox" type="VBoxContainer" parent="LeaderboardsPanel" unique_id=937897855]
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="LeaderboardsPanel" unique_id=1133283]
+layout_mode = 2
+script = ExtResource("4_132qw")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="LeaderboardsVBox" type="VBoxContainer" parent="LeaderboardsPanel/SafeDisplayMarginController" unique_id=937897855]
 layout_mode = 2
 
-[node name="InfoButtonMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=945592223]
+[node name="InfoButtonMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=945592223]
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 0.0
 theme_override_constants/margin_left = 48
 theme_override_constants/margin_right = 64
 
-[node name="InfoButtonHBox" type="HBoxContainer" parent="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin" unique_id=1494508584]
+[node name="InfoButtonHBox" type="HBoxContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin" unique_id=1494508584]
 layout_mode = 2
 
-[node name="Padding" type="Control" parent="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox" unique_id=631160803]
+[node name="Padding" type="Control" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox" unique_id=631160803]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="InfoButton" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox" unique_id=599503081]
+[node name="InfoButton" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox" unique_id=599503081]
 custom_minimum_size = Vector2(0, 102.285)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -912,7 +918,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gpe5i")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4qtqu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4qtqu")
 
-[node name="InfoIconMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton" unique_id=665271499]
+[node name="InfoIconMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton" unique_id=665271499]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -920,7 +926,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="InfoIconTexture" type="TextureRect" parent="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton/InfoIconMargin" unique_id=1255026870]
+[node name="InfoIconTexture" type="TextureRect" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton/InfoIconMargin" unique_id=1255026870]
 modulate = Color(0.16862746, 0.16862746, 0.16862746, 1)
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
@@ -929,14 +935,14 @@ size_flags_vertical = 4
 texture = SubResource("AtlasTexture_4qtqu")
 expand_mode = 3
 
-[node name="TitleMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=1825608395]
+[node name="TitleMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=1825608395]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 48
 
-[node name="TitleLabel" type="Label" parent="LeaderboardsPanel/LeaderboardsVBox/TitleMargin" unique_id=1923758965]
+[node name="TitleLabel" type="Label" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/TitleMargin" unique_id=1923758965]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "POLICE RECORDS"
@@ -944,18 +950,18 @@ label_settings = SubResource("LabelSettings_a7u1u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LeaderboardFocusMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=1427697642]
+[node name="LeaderboardFocusMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=1427697642]
 layout_mode = 2
 theme = SubResource("Theme_g8cov")
 theme_override_constants/margin_left = 60
 theme_override_constants/margin_right = 60
 
-[node name="LeaderboardFocusHBox" type="HBoxContainer" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin" unique_id=1351381917]
+[node name="LeaderboardFocusHBox" type="HBoxContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin" unique_id=1351381917]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="LeaderboardFocusMostWanted" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox" unique_id=1035495073]
+[node name="LeaderboardFocusMostWanted" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox" unique_id=1035495073]
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
@@ -963,25 +969,25 @@ button_pressed = true
 button_group = ExtResource("2_1y2m6")
 text = "Most Wanted"
 
-[node name="LeaderboardFocusPersonal" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox" unique_id=444406383]
+[node name="LeaderboardFocusPersonal" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox" unique_id=444406383]
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = ExtResource("2_1y2m6")
 text = "Personal Standing"
 
-[node name="LeaderboardScopeMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=35420607]
+[node name="LeaderboardScopeMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=35420607]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 0
 
-[node name="LeaderboardScopeHBox" type="HBoxContainer" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin" unique_id=1544069812]
+[node name="LeaderboardScopeHBox" type="HBoxContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin" unique_id=1544069812]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="LeaderboardScopeDaily" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=20734738]
+[node name="LeaderboardScopeDaily" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=20734738]
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
@@ -989,26 +995,26 @@ button_pressed = true
 button_group = ExtResource("3_u6w2y")
 text = "Daily"
 
-[node name="LeaderboardScopeWeekly" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=1317441528]
+[node name="LeaderboardScopeWeekly" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=1317441528]
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = ExtResource("3_u6w2y")
 text = "Weekly"
 
-[node name="LeaderboardScopeAllTime" type="Button" parent="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=2064055624]
+[node name="LeaderboardScopeAllTime" type="Button" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox" unique_id=2064055624]
 layout_mode = 2
 size_flags_horizontal = 3
 toggle_mode = true
 button_group = ExtResource("3_u6w2y")
 text = "All Time"
 
-[node name="EntriesPosition" type="Control" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=27073319]
+[node name="EntriesPosition" type="Control" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=27073319]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 
-[node name="EntriesPanelMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition" unique_id=688666124]
+[node name="EntriesPanelMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition" unique_id=688666124]
 visibility_layer = 17
 layout_mode = 1
 anchors_preset = 15
@@ -1023,20 +1029,20 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 48
 
-[node name="EntriesPanel" type="PanelContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin" unique_id=758226472]
+[node name="EntriesPanel" type="PanelContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin" unique_id=758226472]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(-0.1, 0.5)
 mouse_filter = 1
 
-[node name="EntriesMargin" type="MarginContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel" unique_id=1512137202]
+[node name="EntriesMargin" type="MarginContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel" unique_id=1512137202]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="EntriesScroll" type="ScrollContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=357186790]
+[node name="EntriesScroll" type="ScrollContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=357186790]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -1045,12 +1051,12 @@ mouse_behavior_recursive = 2
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
-[node name="EntriesVBox" type="VBoxContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll" unique_id=1530231511]
+[node name="EntriesVBox" type="VBoxContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/EntriesScroll" unique_id=1530231511]
 visibility_layer = 17
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="EmptyListText" type="RichTextLabel" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=810113154]
+[node name="EmptyListText" type="RichTextLabel" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=810113154]
 layout_mode = 2
 mouse_filter = 1
 theme_override_colors/default_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
@@ -1063,7 +1069,7 @@ to remain vigilant!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LoadingReticleTexture" type="TextureRect" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=486807789]
+[node name="LoadingReticleTexture" type="TextureRect" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin" unique_id=486807789]
 modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.16862746, 0.16862746, 0.16862746, 1)
 layout_mode = 2
@@ -1073,11 +1079,11 @@ offset_transform_enabled = true
 mouse_filter = 2
 texture = ExtResource("5_tlust")
 
-[node name="LoadingReticleAnimator" type="AnimationPlayer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/LoadingReticleTexture" unique_id=1651870185]
+[node name="LoadingReticleAnimator" type="AnimationPlayer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/EntriesPanel/EntriesMargin/LoadingReticleTexture" unique_id=1651870185]
 libraries/ = SubResource("AnimationLibrary_1rsoi")
 autoplay = &"idle"
 
-[node name="ChangePagePanel" type="PanelContainer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin" unique_id=895392962]
+[node name="ChangePagePanel" type="PanelContainer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin" unique_id=895392962]
 visible = false
 z_index = 1
 layout_mode = 2
@@ -1087,23 +1093,23 @@ offset_transform_pivot_ratio = Vector2(-0.1, 0.5)
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("9_h10y8")
 
-[node name="ChangePageAnimator" type="AnimationPlayer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel" unique_id=2145257974]
+[node name="ChangePageAnimator" type="AnimationPlayer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel" unique_id=2145257974]
 libraries/ = SubResource("AnimationLibrary_h10y8")
 
-[node name="ScoreRequestEmitter" type="Node" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageAnimator" unique_id=2028049243]
+[node name="ScoreRequestEmitter" type="Node" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageAnimator" unique_id=2028049243]
 script = ExtResource("9_g8cov")
 global_signal_name = &"trigger_score_request"
 metadata/_custom_type_script = "uid://lu4gei6pype6"
 
-[node name="ChangePageController" type="Node" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel" unique_id=875513920 node_paths=PackedStringArray("animator")]
+[node name="ChangePageController" type="Node" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel" unique_id=875513920 node_paths=PackedStringArray("animator")]
 script = ExtResource("9_yvvg5")
 animator = NodePath("../ChangePageAnimator")
 
-[node name="BetweenLoadingController" type="AnimationPlayer" parent="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition" unique_id=582097355]
+[node name="BetweenLoadingController" type="AnimationPlayer" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition" unique_id=582097355]
 libraries/ = SubResource("AnimationLibrary_ly8w5")
 script = ExtResource("6_7ik3k")
 
-[node name="SnackbarPadding" type="Control" parent="LeaderboardsPanel/LeaderboardsVBox" unique_id=1431416320]
+[node name="SnackbarPadding" type="Control" parent="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox" unique_id=1431416320]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.18
@@ -1197,28 +1203,28 @@ target_button_type = 1
 metadata/_custom_type_script = "uid://doy80gr0iay7o"
 
 [connection signal="load_most_wanted_scores_request" from="." to="PlayGamesLeaderboardsClient" method="load_top_scores"]
-[connection signal="load_most_wanted_scores_request" from="." to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_load_request" unbinds=5]
+[connection signal="load_most_wanted_scores_request" from="." to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_load_request" unbinds=5]
 [connection signal="load_most_wanted_scores_request" from="." to="Timers/WaitForResponseTimer" method="start" unbinds=5]
 [connection signal="load_personal_scores_request" from="." to="PlayGamesLeaderboardsClient" method="load_player_centered_scores"]
-[connection signal="load_personal_scores_request" from="." to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_load_request" unbinds=5]
+[connection signal="load_personal_scores_request" from="." to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_load_request" unbinds=5]
 [connection signal="load_personal_scores_request" from="." to="Timers/WaitForResponseTimer" method="start" unbinds=5]
 [connection signal="scores_set" from="." to="Timers/WaitForResponseTimer" method="stop"]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton" to="InfoBox" method="display_info_box"]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusMostWanted" to="." method="_on_focus_most_wanted_button_pressed"]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusMostWanted" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_catagory" binds= [0]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusPersonal" to="." method="_on_focus_personal_button_pressed"]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusPersonal" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_catagory" binds= [1]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeDaily" to="." method="_on_timespan_button_pressed" binds= [0]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeDaily" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [0]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeWeekly" to="." method="_on_timespan_button_pressed" binds= [1]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeWeekly" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [1]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeAllTime" to="." method="_on_timespan_button_pressed" binds= [2]]
-[connection signal="pressed" from="LeaderboardsPanel/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeAllTime" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [2]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/InfoButtonMargin/InfoButtonHBox/InfoButton" to="InfoBox" method="display_info_box"]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusMostWanted" to="." method="_on_focus_most_wanted_button_pressed"]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusMostWanted" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_catagory" binds= [0]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusPersonal" to="." method="_on_focus_personal_button_pressed"]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardFocusMargin/LeaderboardFocusHBox/LeaderboardFocusPersonal" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_catagory" binds= [1]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeDaily" to="." method="_on_timespan_button_pressed" binds= [0]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeDaily" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [0]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeWeekly" to="." method="_on_timespan_button_pressed" binds= [1]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeWeekly" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [1]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeAllTime" to="." method="_on_timespan_button_pressed" binds= [2]]
+[connection signal="pressed" from="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/LeaderboardScopeMargin/LeaderboardScopeHBox/LeaderboardScopeAllTime" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/EntriesPanelMargin/ChangePagePanel/ChangePageController" method="change_table" binds= [2]]
 [connection signal="player_centered_scores_loaded" from="PlayGamesLeaderboardsClient" to="." method="_on_player_centered_scores_loaded"]
-[connection signal="player_centered_scores_loaded" from="PlayGamesLeaderboardsClient" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_loaded" unbinds=2]
+[connection signal="player_centered_scores_loaded" from="PlayGamesLeaderboardsClient" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_loaded" unbinds=2]
 [connection signal="score_loaded" from="PlayGamesLeaderboardsClient" to="." method="_on_current_player_score_loaded"]
 [connection signal="top_scores_loaded" from="PlayGamesLeaderboardsClient" to="." method="_on_top_scores_loaded"]
-[connection signal="top_scores_loaded" from="PlayGamesLeaderboardsClient" to="LeaderboardsPanel/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_loaded" unbinds=2]
+[connection signal="top_scores_loaded" from="PlayGamesLeaderboardsClient" to="LeaderboardsPanel/SafeDisplayMarginController/LeaderboardsVBox/EntriesPosition/BetweenLoadingController" method="_on_leaderboard_loaded" unbinds=2]
 [connection signal="global_signal_emitted" from="ScoreRequestListener" to="." method="request_scores"]
 [connection signal="hidden" from="VisibilityListener" to="Timers/RefreshTimer" method="stop"]
 [connection signal="shown" from="VisibilityListener" to="." method="request_scores" flags=3]

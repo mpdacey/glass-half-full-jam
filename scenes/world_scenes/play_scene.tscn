@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://cue23yim4fd65" path="res://scripts/player_controllers/drive_controller.gd" id="14_6bbup"]
 [ext_resource type="Script" uid="uid://dr0u7hy6jirbi" path="res://scripts/player_controllers/player_collision_controller.gd" id="15_83g3t"]
 [ext_resource type="Script" uid="uid://c44w1ggq0eblg" path="res://scripts/player_controllers/surface_controller.gd" id="16_ekkaj"]
+[ext_resource type="Script" uid="uid://dl0ft8xak4xxb" path="res://scripts/player_controllers/camera_tilter.gd" id="17_0gf1i"]
 [ext_resource type="Script" uid="uid://k6i3d1744qm6" path="res://scripts/player_controllers/player_click_handler.gd" id="17_edg7r"]
 [ext_resource type="Script" uid="uid://vopobtxyravj" path="res://scripts/overflow_warning_controller.gd" id="21_dwjdh"]
 [ext_resource type="LabelSettings" uid="uid://cs363ufne8yg3" path="res://resources/ui_label_settings.tres" id="21_p8ryb"]
@@ -784,7 +785,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player/CameraFollower/MainCamera3D:rotation")
+tracks/0/path = NodePath("Player/CameraFollower/CameraTilter/MainCamera3D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -796,7 +797,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Player/CameraFollower/MainCamera3D:far")
+tracks/1/path = NodePath("Player/CameraFollower/CameraTilter/MainCamera3D:far")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -811,7 +812,7 @@ resource_name = "intro"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Player/CameraFollower/MainCamera3D:rotation")
+tracks/0/path = NodePath("Player/CameraFollower/CameraTilter/MainCamera3D:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -833,7 +834,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Player/CameraFollower/MainCamera3D:far")
+tracks/2/path = NodePath("Player/CameraFollower/CameraTilter/MainCamera3D:far")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -971,13 +972,17 @@ playback_type = 2
 script = ExtResource("13_63m0j")
 player = NodePath("../PlayerVehicle")
 
-[node name="MainCamera3D" type="Camera3D" parent="Player/CameraFollower" unique_id=885943531]
+[node name="CameraTilter" type="Node3D" parent="Player/CameraFollower" unique_id=1933992226]
+script = ExtResource("17_0gf1i")
+degree_to_pixels_ratio = 50.0
+
+[node name="MainCamera3D" type="Camera3D" parent="Player/CameraFollower/CameraTilter" unique_id=885943531]
 transform = Transform3D(-4.371139e-08, 0.34202015, -0.9396926, 0, 0.9396926, 0.34202015, 1, 1.4950176e-08, -4.1075268e-08, -17, 9, 0)
 fov = 50.0
 near = 1.0
 far = 180.0
 
-[node name="AudioListener3D" type="AudioListener3D" parent="Player/CameraFollower/MainCamera3D" unique_id=2115475704]
+[node name="AudioListener3D" type="AudioListener3D" parent="Player/CameraFollower/CameraTilter/MainCamera3D" unique_id=2115475704]
 
 [node name="PseudoSun" type="Sprite3D" parent="Player/CameraFollower" unique_id=1956880884]
 transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 174.225, 22.985, -32.747)
@@ -1133,7 +1138,11 @@ render_target_update_mode = 4
 
 [node name="CarFollowerOffset" type="Node3D" parent="UI/GameoverLayer/SubViewportContainer/SubViewport" unique_id=1932524362]
 
-[node name="GameoverCamera3D" type="Camera3D" parent="UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset" unique_id=1201388761]
+[node name="CameraTilter" type="Node3D" parent="UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset" unique_id=425228278]
+script = ExtResource("17_0gf1i")
+metadata/_custom_type_script = "uid://dl0ft8xak4xxb"
+
+[node name="GameoverCamera3D" type="Camera3D" parent="UI/GameoverLayer/SubViewportContainer/SubViewport/CarFollowerOffset/CameraTilter" unique_id=1201388761]
 transform = Transform3D(-4.371139e-08, 0.3420201, -0.93969256, 0, 0.93969256, 0.3420201, 1, 1.4950173e-08, -4.1075264e-08, 0, 0, 0)
 visible = false
 cull_mask = 1048574

@@ -1170,6 +1170,27 @@ grow_vertical = 2
 script = ExtResource("31_1b2ky")
 metadata/_custom_type_script = "uid://gjkkwhpct1k7"
 
+[node name="TryAgainButtonRegion" type="MarginContainer" parent="UI/GameoverLayer/SafeDisplayMarginController" unique_id=1893923243]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 96
+
+[node name="TryAgainButton" type="Button" parent="UI/GameoverLayer/SafeDisplayMarginController/TryAgainButtonRegion" unique_id=2056328720]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+
+[node name="SpendLifeRequestEmitter" type="Node" parent="UI/GameoverLayer/SafeDisplayMarginController/TryAgainButtonRegion/TryAgainButton" unique_id=1393915011]
+script = ExtResource("12_dyabf")
+global_signal_name = &"spend_life_requested"
+metadata/_custom_type_script = "uid://lu4gei6pype6"
+
 [node name="MarginContainer" type="MarginContainer" parent="UI/GameoverLayer/SafeDisplayMarginController" unique_id=1800684805]
 layout_mode = 2
 theme_override_constants/margin_left = 32
@@ -1284,31 +1305,6 @@ desktop_text = "Click to try again"
 metadata/_custom_type_script = "uid://42ah5w3n1b"
 
 [node name="GameoverCanvasModulate" type="CanvasModulate" parent="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer" unique_id=67122452]
-
-[node name="TryAgainButtonRegion" type="MarginContainer" parent="UI/GameoverLayer" unique_id=1893923243]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_left = 96
-theme_override_constants/margin_top = 140
-theme_override_constants/margin_right = 96
-theme_override_constants/margin_bottom = 96
-
-[node name="TryAgainButton" type="Button" parent="UI/GameoverLayer/TryAgainButtonRegion" unique_id=2056328720]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-disabled = true
-
-[node name="SpendLifeRequestEmitter" type="Node" parent="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton" unique_id=1393915011]
-script = ExtResource("12_dyabf")
-global_signal_name = &"spend_life_requested"
-metadata/_custom_type_script = "uid://lu4gei6pype6"
 
 [node name="LivesUI" parent="UI/GameoverLayer" unique_id=2039307237 instance=ExtResource("37_b3xk2")]
 
@@ -1458,10 +1454,10 @@ metadata/_custom_type_script = "uid://cafyylq66psjo"
 [connection signal="pause_requested" from="UI/DriveHUD" to="UI/PauseMenu" method="show"]
 [connection signal="hidden" from="UI/PauseMenu/PlaySceneVisibilityListener" to="UI/DriveHUD" method="display"]
 [connection signal="ready" from="UI/GameoverLayer" to="UI/GameoverLayer" method="hide"]
+[connection signal="pressed" from="UI/GameoverLayer/SafeDisplayMarginController/TryAgainButtonRegion/TryAgainButton" to="UI/GameoverLayer/SafeDisplayMarginController/TryAgainButtonRegion/TryAgainButton/SpendLifeRequestEmitter" method="emit_global_signal"]
 [connection signal="button_down" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" method="set_self_modulate" binds= [Color(0.53, 0.53, 0.53, 1)]]
 [connection signal="button_up" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" method="set_self_modulate" binds= [Color(1, 1, 1, 1)]]
 [connection signal="pressed" from="UI/GameoverLayer/SafeDisplayMarginController/MarginContainer/VBoxContainer/ReturnToMenuButton" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"quit"]]
-[connection signal="pressed" from="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton" to="UI/GameoverLayer/TryAgainButtonRegion/TryAgainButton/SpendLifeRequestEmitter" method="emit_global_signal"]
 [connection signal="open_shop_requested" from="UI/GameoverLayer/LivesUI" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"quit_to_shop"]]
 [connection signal="reset_called" from="GameoverNodes/ResetHandler" to="PlaySceneResetter" method="play" binds= [&"start"]]
 [connection signal="reset_requested" from="GameoverNodes/ResetHandler" to="GameoverNodes/MainGameoverPlayer" method="play" binds= [&"retry"]]

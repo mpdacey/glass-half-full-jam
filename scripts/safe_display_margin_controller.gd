@@ -9,6 +9,7 @@ func _ready() -> void:
 	
 	_apply_safe_margins()
 	get_viewport().size_changed.connect(_apply_safe_margins)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _apply_safe_margins() -> void:
 	var safe_area : Rect2i = DisplayServer.get_display_safe_area()

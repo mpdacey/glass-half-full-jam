@@ -1129,18 +1129,23 @@ offset_transform_pivot_ratio = Vector2(-0.1, 0.5)
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("3_a7u1u")
 
-[node name="CoverVBox" type="VBoxContainer" parent="CoverPanel" unique_id=2116358117]
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="CoverPanel" unique_id=1360245675]
+layout_mode = 2
+script = ExtResource("4_132qw")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="CoverVBox" type="VBoxContainer" parent="CoverPanel/SafeDisplayMarginController" unique_id=2116358117]
 layout_mode = 2
 
-[node name="CoverTitleMargin" type="MarginContainer" parent="CoverPanel/CoverVBox" unique_id=1460486671]
+[node name="CoverTitleMargin" type="MarginContainer" parent="CoverPanel/SafeDisplayMarginController/CoverVBox" unique_id=1460486671]
 layout_mode = 2
 theme_override_constants/margin_top = 136
 theme_override_constants/margin_bottom = 64
 
-[node name="TitleHBox" type="HBoxContainer" parent="CoverPanel/CoverVBox/CoverTitleMargin" unique_id=662307530]
+[node name="TitleHBox" type="HBoxContainer" parent="CoverPanel/SafeDisplayMarginController/CoverVBox/CoverTitleMargin" unique_id=662307530]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="CoverPanel/CoverVBox/CoverTitleMargin/TitleHBox" unique_id=2116699344]
+[node name="TitleLabel" type="Label" parent="CoverPanel/SafeDisplayMarginController/CoverVBox/CoverTitleMargin/TitleHBox" unique_id=2116699344]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "POLICE RECORDS"
@@ -1148,7 +1153,7 @@ label_settings = SubResource("LabelSettings_a7u1u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="CoverPanel/CoverVBox" unique_id=234234766]
+[node name="MarginContainer" type="MarginContainer" parent="CoverPanel/SafeDisplayMarginController/CoverVBox" unique_id=234234766]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 128
@@ -1156,7 +1161,7 @@ theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 128
 theme_override_constants/margin_bottom = 500
 
-[node name="TextureRect" type="TextureRect" parent="CoverPanel/CoverVBox/MarginContainer" unique_id=576425591]
+[node name="TextureRect" type="TextureRect" parent="CoverPanel/SafeDisplayMarginController/CoverVBox/MarginContainer" unique_id=576425591]
 layout_mode = 2
 texture = ExtResource("10_ly8w5")
 expand_mode = 1

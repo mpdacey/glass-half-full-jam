@@ -18,6 +18,7 @@
 [ext_resource type="FontFile" uid="uid://dyknj5k5u6jc0" path="res://resources/fonts/Arimo/static/Arimo-MediumItalic.ttf" id="13_pbe57"]
 [ext_resource type="Script" uid="uid://42ah5w3n1b" path="res://scripts/platform_dependant_text_setter.gd" id="13_via76"]
 [ext_resource type="Script" uid="uid://dqd7mv3jjahqy" path="res://scripts/version_name_labeller.gd" id="13_wsrf4"]
+[ext_resource type="Shader" uid="uid://qgwgusygsv0k" path="res://shader/version_name_shader.gdshader" id="14_l7fl3"]
 [ext_resource type="Script" uid="uid://cbw3hbbcrgafd" path="res://scripts/android_back_listener.gd" id="14_ycxqd"]
 [ext_resource type="PackedScene" uid="uid://dsg1rgktwcdb" path="res://scenes/ui/leaderboard/leaderboard_ui.tscn" id="15_xq2ei"]
 [ext_resource type="PackedScene" uid="uid://bvb01gwjc7pvc" path="res://scenes/ui/lives_ui.tscn" id="16_n41ns"]
@@ -1010,6 +1011,7 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="VersionNameLabel" type="Label" parent="TitleCanvasLayer/SafeDisplayMarginController/MarginContainer/Logo/MarginContainer" unique_id=1244410141]
+material = SubResource("ShaderMaterial_jedqc")
 layout_mode = 2
 size_flags_vertical = 1
 offset_transform_enabled = true

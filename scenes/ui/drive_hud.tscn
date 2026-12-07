@@ -1,26 +1,49 @@
 [gd_scene format=3 uid="uid://b67sj3e8sr1yb"]
 
-[ext_resource type="Texture2D" uid="uid://bfs7rh3h5hxif" path="res://textures/drive_ui/base.png" id="1_6b0x4"]
-[ext_resource type="Texture2D" uid="uid://b6gssdhdww08g" path="res://textures/drive_ui/needle.png" id="2_xw47v"]
-[ext_resource type="Script" uid="uid://cmh3ed52ubhoh" path="res://scripts/fuel_needle_ui_controller.gd" id="3_ewkrv"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="1_7efwg"]
 [ext_resource type="FontFile" uid="uid://gtd6lqwjlb65" path="res://resources/fonts/Arturito Slab/arturito.ttf" id="3_xw47v"]
-[ext_resource type="Texture2D" uid="uid://57cpm8j7toh7" path="res://textures/drive_ui/pause_button.png" id="4_1287o"]
-[ext_resource type="Texture2D" uid="uid://c65eaukm72ikd" path="res://textures/drive_ui/pause_button_shade.png" id="5_tixjq"]
+[ext_resource type="Texture2D" uid="uid://57cpm8j7toh7" path="res://textures/ui/drive/pause_button.png" id="4_1287o"]
+[ext_resource type="Texture2D" uid="uid://c65eaukm72ikd" path="res://textures/ui/drive/pause_button_shade.png" id="5_tixjq"]
 [ext_resource type="Script" uid="uid://cbw3hbbcrgafd" path="res://scripts/android_back_listener.gd" id="6_hctyk"]
 [ext_resource type="Texture2D" uid="uid://bwg0odu0qshsp" path="res://textures/pause_menu/cube_string.png" id="6_tixjq"]
 [ext_resource type="Script" uid="uid://dkv6y1syb024s" path="res://scripts/warnings_ui_controller.gd" id="8_eq4iw"]
 [ext_resource type="Texture2D" uid="uid://c2t4hlwo6cn28" path="res://textures/high-fuel-warning.png" id="8_njc0o"]
 [ext_resource type="Texture2D" uid="uid://dcm7ribwcs2ir" path="res://textures/low-fuel-warning.png" id="9_eq4iw"]
 [ext_resource type="Material" uid="uid://0btiwkdgpq5e" path="res://materials/ui_materials/odometer_value_material.tres" id="11_jp8lb"]
-[ext_resource type="Script" uid="uid://dkq3ejk2h2h0e" path="res://scripts/odometer_gauge_ui_controller.gd" id="11_qtgir"]
-[ext_resource type="Texture2D" uid="uid://cv6t54bwj2ubm" path="res://textures/blank_texture.tres" id="12_koxlg"]
+[ext_resource type="Script" uid="uid://dkq3ejk2h2h0e" path="res://scripts/odometer_gauge_ui_controller.gd" id="12_hctyk"]
+[ext_resource type="Texture2D" uid="uid://kv71ot4j3bgs" path="res://textures/ui/drive/fuel_gauge.svg" id="12_qtgir"]
+[ext_resource type="Script" uid="uid://cmh3ed52ubhoh" path="res://scripts/fuel_needle_ui_controller.gd" id="14_7efwg"]
+[ext_resource type="Texture2D" uid="uid://blcegxdntu73s" path="res://textures/ui/drive/base.svg" id="16_y24qv"]
+[ext_resource type="Texture2D" uid="uid://cq2drm0ppl026" path="res://textures/ui/drive/needle.svg" id="17_aygrb"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_b2uum"]
-font = ExtResource("3_xw47v")
-font_size = 150
+[sub_resource type="GDScript" id="GDScript_y24qv"]
+resource_name = "DriveUISignalForwarders"
+script/source = "extends CanvasLayer
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xw47v"]
-blend_mode = 1
+@warning_ignore_start(\"unused_signal\")
+signal fuel_amount_updated(remaining_fuel: float)
+signal overflow_alarm_display(is_active: bool)
+signal distance_traveled_updated(metres: float)
+signal pause_disabled(disabled: bool)
+signal pause_requested
+
+@export var display_animator : AnimationPlayer
+
+func display() -> void:
+	display_animator.play(&\"show\")
+
+func dismiss() -> void:
+	display_animator.play(&\"hide\")
+
+func _set_overflow_warning_status(is_active: bool) -> void:
+	overflow_alarm_display.emit(is_active)
+
+func _on_fuel_amount_updated(remaining_fuel: float) -> void:
+	fuel_amount_updated.emit(remaining_fuel)
+
+func _on_distance_traveled(metres: float) -> void:
+	distance_traveled_updated.emit(metres)
+"
 
 [sub_resource type="Animation" id="Animation_4xnsp"]
 length = 0.001
@@ -133,6 +156,49 @@ _data = {
 &"sway": SubResource("Animation_ewkrv")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vrco3"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.18039216, 0.18039216, 0.18431373, 1)
+border_width_top = 35
+border_width_bottom = 75
+border_color = Color(0.10980392, 0.10980392, 0.10980392, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wu2r"]
+bg_color = Color(0.17254902, 0.17254902, 0.18431373, 1)
+border_width_top = 25
+border_width_bottom = 100
+border_color = Color(0.08235294, 0.08235294, 0.08627451, 1)
+border_blend = true
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_68yga"]
+size = Vector2(82, 125)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xw47v"]
+blend_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_b2uum"]
+font = ExtResource("3_xw47v")
+font_size = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y24qv"]
+bg_color = Color(0.12941177, 0.14901961, 0.23137255, 1)
+border_width_left = 56
+border_color = Color(0.08627451, 0.09803922, 0.18039216, 1)
+border_blend = true
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+expand_margin_right = 24.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7efwg"]
+font = ExtResource("3_xw47v")
+font_size = 99
+
 [sub_resource type="Animation" id="Animation_874dm"]
 length = 0.001
 tracks/0/type = "value"
@@ -201,7 +267,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Root:modulate")
+tracks/0/path = NodePath("CanvasModulate:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -210,41 +276,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Root:position:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.0833375, 0, 0.0833375, 0),
-"times": PackedFloat32Array(0)
-}
 
 [sub_resource type="Animation" id="Animation_7efwg"]
 resource_name = "hide"
 length = 0.166675
 step = 0.083333336
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Root:modulate")
-tracks/0/interp = 2
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0.16666667),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -252,41 +295,41 @@ tracks/1/keys = {
 "method": &"hide"
 }]
 }
-tracks/2/type = "bezier"
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin:offset_transform_position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-510, 0, 0, 0.1, 0, -615, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.16666667)
+}
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Root:position:y")
-tracks/2/interp = 1
+tracks/2/path = NodePath("CanvasModulate:color")
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(0, 0, 0, 0, 0, -200, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667)
+"times": PackedFloat32Array(0, 0.166675),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_qtgir"]
 resource_name = "show"
 length = 0.3333417
 step = 0.083333336
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Root:modulate")
-tracks/0/interp = 2
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -294,16 +337,28 @@ tracks/1/keys = {
 "method": &"show"
 }]
 }
-tracks/2/type = "bezier"
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin:offset_transform_position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(-715, 0, 0, 0, 0, -519, -0.2, -1, 0, 0),
+"times": PackedFloat32Array(0, 0.33333334)
+}
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Root:position:y")
-tracks/2/interp = 1
+tracks/2/path = NodePath("CanvasModulate:color")
+tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(-200, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.33333334)
+"times": PackedFloat32Array(0, 0.3333417),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7efwg"]
@@ -313,77 +368,63 @@ _data = {
 &"show": SubResource("Animation_qtgir")
 }
 
-[node name="DriveHUD" type="CanvasLayer" unique_id=1026874565]
+[node name="DriveHUD" type="CanvasLayer" unique_id=1026874565 node_paths=PackedStringArray("display_animator")]
+script = SubResource("GDScript_y24qv")
+display_animator = NodePath("DisplayAnimator")
 
-[node name="Root" type="Control" parent="." unique_id=956887782]
-layout_mode = 3
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1026814319]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(2.565, 2.565)
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=224032495]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1080, 2280)
+render_target_update_mode = 4
+
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="SubViewportContainer/SubViewport" unique_id=219415922]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 2
+script = ExtResource("1_7efwg")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="RootMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController" unique_id=1184069284]
+layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -519)
+offset_transform_visual_only = false
 
-[node name="BaseHud" type="TextureRect" parent="Root" unique_id=150179859]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -166.84615
-offset_right = 166.84615
-offset_bottom = 180.0
-grow_horizontal = 2
-mouse_filter = 2
-texture = ExtResource("1_6b0x4")
-expand_mode = 2
+[node name="BodyTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin" unique_id=15295130]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 0.304)
+texture = ExtResource("16_y24qv")
+expand_mode = 5
 
-[node name="FuelNeedle" type="TextureRect" parent="Root" unique_id=815842882]
-z_index = 1
-layout_mode = 0
-offset_left = -15.095459
-offset_top = 66.03275
-offset_right = 12.907959
-offset_bottom = 173.37918
-rotation = -0.026787162
-pivot_offset = Vector2(13.924072, 14.481026)
-texture = ExtResource("2_xw47v")
-expand_mode = 4
-script = ExtResource("3_ewkrv")
-
-[node name="KMLabel" type="Label" parent="Root" unique_id=775941099]
-modulate = Color(1, 1, 1, 0.92156863)
-layout_mode = 0
-offset_left = 91.17401
-offset_top = 14.40612
-offset_right = 352.174
-offset_bottom = 249.40613
-scale = Vector2(0.25, 0.25)
-text = "KM"
-label_settings = SubResource("LabelSettings_b2uum")
-
-[node name="PeriodLabel" type="Label" parent="Root" unique_id=650319829]
-material = SubResource("CanvasItemMaterial_xw47v")
-layout_mode = 0
-offset_left = 35.04187
-offset_top = 15.05616
-offset_right = 78.04187
-offset_bottom = 250.05615
-scale = Vector2(0.25, 0.25)
-text = "."
-label_settings = SubResource("LabelSettings_b2uum")
-
-[node name="PauseButtonRoot" type="Control" parent="Root" unique_id=1174854954]
-anchors_preset = 0
-offset_left = -178.85501
-offset_top = 91.6082
-offset_right = -178.85501
-offset_bottom = 91.6082
+[node name="PauseButtonRoot" type="Control" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin" unique_id=1812262378]
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2.4, 2.4)
+offset_transform_visual_only = false
 mouse_filter = 2
 
-[node name="PauseButtonParent" type="Node2D" parent="Root/PauseButtonRoot" unique_id=1034362269]
+[node name="PauseButtonParent" type="Node2D" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot" unique_id=1723433040]
 
-[node name="PauseButton" type="TextureButton" parent="Root/PauseButtonRoot/PauseButtonParent" unique_id=1778904027]
+[node name="PauseButton" type="TextureButton" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot/PauseButtonParent" unique_id=2034020934]
 offset_left = -0.4
 offset_right = 77.63036
 offset_bottom = 77.6911
@@ -391,13 +432,13 @@ texture_normal = ExtResource("4_1287o")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="AndroidBackListener" type="Node" parent="Root/PauseButtonRoot/PauseButtonParent/PauseButton" unique_id=1712802234]
+[node name="AndroidBackListener" type="Node" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot/PauseButtonParent/PauseButton" unique_id=149393827]
 script = ExtResource("6_hctyk")
 metadata/_custom_type_script = "uid://cbw3hbbcrgafd"
 
-[node name="PauseButtonShadowParent" type="Node2D" parent="Root/PauseButtonRoot" unique_id=1669660501]
+[node name="PauseButtonShadowParent" type="Node2D" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot" unique_id=902817277]
 
-[node name="PauseButtonShadow" type="TextureRect" parent="Root/PauseButtonRoot/PauseButtonShadowParent" unique_id=417201866]
+[node name="PauseButtonShadow" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot/PauseButtonShadowParent" unique_id=979541673]
 z_index = -1
 offset_right = 78.03427
 offset_bottom = 77.69499
@@ -405,31 +446,233 @@ mouse_filter = 2
 texture = ExtResource("5_tixjq")
 expand_mode = 1
 
-[node name="PauseButtonAnimator" type="AnimationPlayer" parent="Root/PauseButtonRoot" unique_id=724206022]
+[node name="PauseButtonAnimator" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot" unique_id=1572492716]
 root_node = NodePath("../PauseButtonParent/PauseButton")
 libraries/ = SubResource("AnimationLibrary_njc0o")
 autoplay = &"sway"
 speed_scale = 0.5
 
-[node name="PauseString" type="Line2D" parent="Root/PauseButtonRoot" unique_id=309907641]
+[node name="PauseString" type="Line2D" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot" unique_id=756641320]
 z_index = -1
 texture_repeat = 2
 points = PackedVector2Array(37.922028, 10.825226, 38.066437, -37.94648)
 texture = ExtResource("6_tixjq")
 texture_mode = 1
 
-[node name="Warnings" type="Control" parent="Root" unique_id=314399493 node_paths=PackedStringArray("underflow_warning")]
+[node name="OdometerMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin" unique_id=1739433417]
+z_index = 1
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 110
+
+[node name="OdometerHBox" type="HBoxContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin" unique_id=549533822]
+layout_mode = 2
+theme_override_constants/separation = -6
+
+[node name="OdometerValuesPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox" unique_id=782199763]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_vrco3")
+
+[node name="OdometerValuesMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel" unique_id=608956647]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = -35
+theme_override_constants/margin_bottom = -75
+
+[node name="OdometerValuesHBox" type="HBoxContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin" unique_id=1157025301]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 6
+
+[node name="TenThousandsPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=1602088815]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="TenThousandsMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TenThousandsPanel" unique_id=669605155]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="TenThousandsTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TenThousandsPanel/TenThousandsMargin" unique_id=721638112]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="ThousandsPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=366863728]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="ThousandsMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/ThousandsPanel" unique_id=1797312780]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="ThousandsTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/ThousandsPanel/ThousandsMargin" unique_id=1643953200]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="HundredsPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=1211299913]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="HundredsMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/HundredsPanel" unique_id=127561182]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="HundredsTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/HundredsPanel/HundredsMargin" unique_id=1712698365]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="TensPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=1236653666]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="TensMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TensPanel" unique_id=122357730]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="TensTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TensPanel/TensMargin" unique_id=224719369]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="OnesPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=1831590265]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="OnesMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/OnesPanel" unique_id=1355963705]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="OnesTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/OnesPanel/OnesMargin" unique_id=1810018675]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="PeriodPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=197022763]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="PeriodMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/PeriodPanel" unique_id=1297357285]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="PeriodOffsetMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/PeriodPanel/PeriodMargin" unique_id=108546825]
+layout_mode = 2
+theme_override_constants/margin_top = -36
+theme_override_constants/margin_bottom = -40
+
+[node name="PeriodLabel" type="Label" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/PeriodPanel/PeriodMargin/PeriodOffsetMargin" unique_id=530731598]
+material = SubResource("CanvasItemMaterial_xw47v")
+layout_mode = 2
+text = "."
+label_settings = SubResource("LabelSettings_b2uum")
+
+[node name="TenthsPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox" unique_id=176834292]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wu2r")
+
+[node name="TenthsMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TenthsPanel" unique_id=371715831]
+layout_mode = 2
+theme_override_constants/margin_top = -25
+theme_override_constants/margin_bottom = -100
+
+[node name="TenthsTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerValuesMargin/OdometerValuesHBox/TenthsPanel/TenthsMargin" unique_id=241267757]
+material = ExtResource("11_jp8lb")
+instance_shader_parameters/display_number = 0.0
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_68yga")
+
+[node name="OdometerDisplayController" type="Node" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel" unique_id=973120974 node_paths=PackedStringArray("odometer_values")]
+script = ExtResource("12_hctyk")
+odometer_values = [NodePath("../OdometerValuesMargin/OdometerValuesHBox/TenthsPanel/TenthsMargin/TenthsTexture"), NodePath("../OdometerValuesMargin/OdometerValuesHBox/OnesPanel/OnesMargin/OnesTexture"), NodePath("../OdometerValuesMargin/OdometerValuesHBox/TensPanel/TensMargin/TensTexture"), NodePath("../OdometerValuesMargin/OdometerValuesHBox/HundredsPanel/HundredsMargin/HundredsTexture"), NodePath("../OdometerValuesMargin/OdometerValuesHBox/ThousandsPanel/ThousandsMargin/ThousandsTexture"), NodePath("../OdometerValuesMargin/OdometerValuesHBox/TenThousandsPanel/TenThousandsMargin/TenThousandsTexture")]
+
+[node name="KMPanel" type="PanelContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox" unique_id=1863351330]
+z_index = -1
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y24qv")
+
+[node name="KMMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/KMPanel" unique_id=1707440716]
+layout_mode = 2
+theme_override_constants/margin_left = -33
+theme_override_constants/margin_bottom = -5
+
+[node name="KMLabel" type="Label" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/KMPanel/KMMargin" unique_id=688354153]
+modulate = Color(1, 1, 1, 0.92156863)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "KM"
+label_settings = SubResource("LabelSettings_7efwg")
+vertical_alignment = 1
+
+[node name="GaugeMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin" unique_id=1477145279]
+z_index = -1
+use_parent_material = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 175
+theme_override_constants/margin_right = 175
+theme_override_constants/margin_bottom = -170
+
+[node name="GaugeTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin" unique_id=733363212]
+layout_mode = 2
+texture = ExtResource("12_qtgir")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="NeedlePivot" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin" unique_id=1032643381]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0.5, 0.1405)
+script = ExtResource("14_7efwg")
+
+[node name="NeedleTexture" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/NeedlePivot" unique_id=421438880]
+layout_mode = 2
+texture = ExtResource("17_aygrb")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="NeedleSizeMargin" type="MarginContainer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/NeedlePivot" unique_id=402754003]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 265
+
+[node name="Warnings" type="Control" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin" unique_id=1883744099 node_paths=PackedStringArray("underflow_warning")]
 modulate = Color(0.84, 0.84, 0.84, 1)
-anchors_preset = 0
-offset_left = 0.6013489
-offset_top = 108.95554
-offset_right = 0.6013489
-offset_bottom = 108.95554
+use_parent_material = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 80)
+offset_transform_scale = Vector2(2.25, 2.25)
 script = ExtResource("8_eq4iw")
 underflow_warning = NodePath("UnderflowWarning")
-low_fuel_threshold = 0.4
+low_fuel_threshold = 0.25
 
-[node name="OverflowWarning" type="TextureRect" parent="Root/Warnings" unique_id=1176564384]
+[node name="OverflowWarning" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/Warnings" unique_id=1264842360]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -442,7 +685,7 @@ grow_horizontal = 2
 texture = ExtResource("8_njc0o")
 expand_mode = 3
 
-[node name="UnderflowWarning" type="TextureRect" parent="Root/Warnings" unique_id=1293411394]
+[node name="UnderflowWarning" type="TextureRect" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/Warnings" unique_id=22778676]
 visible = false
 layout_mode = 1
 anchors_preset = 5
@@ -455,73 +698,21 @@ grow_horizontal = 2
 texture = ExtResource("9_eq4iw")
 expand_mode = 3
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Root/Warnings" unique_id=625836128]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/Warnings" unique_id=1357977541]
 libraries/ = SubResource("AnimationLibrary_x7pte")
 autoplay = &"warning-loop"
-
-[node name="Odometer" type="Control" parent="Root" unique_id=1962558077 node_paths=PackedStringArray("odometer_values")]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-grow_horizontal = 2
-script = ExtResource("11_qtgir")
-odometer_values = [NodePath("TenthsTexture"), NodePath("OnesTexture"), NodePath("TensTexture"), NodePath("HundredsTexture"), NodePath("ThousandsTexture"), NodePath("TenThousandsTexture")]
-
-[node name="TenThousandsTexture" type="Sprite2D" parent="Root/Odometer" unique_id=53849460]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-instance_shader_parameters/display_number = 0.0
-position = Vector2(-128.57169, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
-
-[node name="ThousandsTexture" type="Sprite2D" parent="Root/Odometer" unique_id=463500733]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-position = Vector2(-93.232635, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
-
-[node name="HundredsTexture" type="Sprite2D" parent="Root/Odometer" unique_id=388083865]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-position = Vector2(-57.29016, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
-
-[node name="TensTexture" type="Sprite2D" parent="Root/Odometer" unique_id=299396907]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-position = Vector2(-21.193115, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
-
-[node name="OnesTexture" type="Sprite2D" parent="Root/Odometer" unique_id=970582872]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-instance_shader_parameters/display_number = 0.0
-position = Vector2(14.49353, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
-
-[node name="TenthsTexture" type="Sprite2D" parent="Root/Odometer" unique_id=696806195]
-texture_repeat = 2
-material = ExtResource("11_jp8lb")
-instance_shader_parameters/display_number = 0.0
-position = Vector2(62.925415, 12)
-scale = Vector2(1, 49.82611)
-texture = ExtResource("12_koxlg")
-offset = Vector2(0, 0.49)
 
 [node name="DisplayAnimator" type="AnimationPlayer" parent="." unique_id=1850846799]
 process_mode = 3
 libraries/ = SubResource("AnimationLibrary_7efwg")
 autoplay = &"show"
 
-[connection signal="pressed" from="Root/PauseButtonRoot/PauseButtonParent/PauseButton" to="DisplayAnimator" method="play" binds= ["hide"]]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=137234941]
+
+[connection signal="distance_traveled_updated" from="." to="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/OdometerMargin/OdometerHBox/OdometerValuesPanel/OdometerDisplayController" method="update_odometer"]
+[connection signal="fuel_amount_updated" from="." to="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/Warnings" method="_on_fuel_amount_updated"]
+[connection signal="fuel_amount_updated" from="." to="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/NeedlePivot" method="_on_fuel_amount_updated"]
+[connection signal="overflow_alarm_display" from="." to="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/GaugeMargin/Warnings/OverflowWarning" method="set_visible"]
+[connection signal="pause_disabled" from="." to="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot/PauseButtonParent/PauseButton" method="set_disabled"]
+[connection signal="pause_requested" from="." to="." method="dismiss"]
+[connection signal="pressed" from="SubViewportContainer/SubViewport/SafeDisplayMarginController/RootMargin/PauseButtonRoot/PauseButtonParent/PauseButton" to="." method="emit_signal" binds= [&"pause_requested"]]

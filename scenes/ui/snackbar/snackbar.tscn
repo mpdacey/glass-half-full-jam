@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://di1n0xuqv3bp6" path="res://scripts/snackbar/snackbar_ui_controller.gd" id="1_04j7s"]
 [ext_resource type="PackedScene" uid="uid://cugl55bmupwp7" path="res://scenes/ui/snackbar/snackbar_button.tscn" id="1_fdalm"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="2_r8vw5"]
 [ext_resource type="Texture2D" uid="uid://73nwmwk5x486" path="res://textures/vector_whiteIcons.svg" id="2_vab1p"]
 [ext_resource type="Script" uid="uid://lu4gei6pype6" path="res://scripts/global/global_signal_interfacer.gd" id="4_4v1fr"]
 [ext_resource type="Script" uid="uid://cbw3hbbcrgafd" path="res://scripts/android_back_listener.gd" id="4_13qua"]
@@ -21,7 +22,7 @@ border_blend = true
 corner_radius_top_left = 160
 corner_radius_top_right = 160
 corner_detail = 16
-expand_margin_bottom = 64.0
+expand_margin_bottom = 264.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eucdu"]
 bg_color = Color(0.15, 0.15, 0.15, 1)
@@ -36,7 +37,7 @@ corner_detail = 16
 expand_margin_left = 96.0
 expand_margin_top = 42.0
 expand_margin_right = 96.0
-expand_margin_bottom = 64.0
+expand_margin_bottom = 264.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vab1p"]
 atlas = ExtResource("2_vab1p")
@@ -92,7 +93,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SnackbarMargin:modulate")
+tracks/0/path = NodePath("SafeDisplayMarginController/SnackbarMargin:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -104,7 +105,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SnackbarMargin:offset_transform_position")
+tracks/1/path = NodePath("SafeDisplayMarginController/SnackbarMargin:offset_transform_position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -120,7 +121,7 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SnackbarMargin:mouse_filter")
+tracks/0/path = NodePath("SafeDisplayMarginController/SnackbarMargin:mouse_filter")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -132,7 +133,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SnackbarMargin:modulate")
+tracks/1/path = NodePath("SafeDisplayMarginController/SnackbarMargin:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -172,7 +173,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("SnackbarMargin:offset_transform_position")
+tracks/4/path = NodePath("SafeDisplayMarginController/SnackbarMargin:offset_transform_position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -188,7 +189,7 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("SnackbarMargin:mouse_filter")
+tracks/0/path = NodePath("SafeDisplayMarginController/SnackbarMargin:mouse_filter")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -200,7 +201,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("SnackbarMargin:modulate")
+tracks/1/path = NodePath("SafeDisplayMarginController/SnackbarMargin:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -243,7 +244,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("SnackbarMargin:offset_transform_position")
+tracks/4/path = NodePath("SafeDisplayMarginController/SnackbarMargin:offset_transform_position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -266,112 +267,114 @@ script = ExtResource("1_04j7s")
 animator = NodePath("AnimationPlayer")
 global_signal_emitter = NodePath("SnackbarButtonTypeEmitter")
 
-[node name="SnackbarMargin" type="MarginContainer" parent="." unique_id=1075382997]
-modulate = Color(1, 1, 1, 0)
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="." unique_id=1929965781]
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -535.0
-offset_top = -210.0
-offset_right = 535.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("2_r8vw5")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="SnackbarMargin" type="MarginContainer" parent="SafeDisplayMarginController" unique_id=1075382997]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 offset_transform_enabled = true
-mouse_filter = 0
 theme_override_constants/margin_left = -60
 theme_override_constants/margin_right = -60
 
-[node name="SnackbarBackgroundPanel" type="PanelContainer" parent="SnackbarMargin" unique_id=1088545426]
+[node name="SnackbarBackgroundPanel" type="PanelContainer" parent="SafeDisplayMarginController/SnackbarMargin" unique_id=1088545426]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1evc8")
 
-[node name="SnackbarBorderPanel" type="Panel" parent="SnackbarMargin/SnackbarBackgroundPanel" unique_id=1731924700]
+[node name="SnackbarBorderPanel" type="Panel" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel" unique_id=1731924700]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_eucdu")
 
-[node name="RootButtonsMargin" type="MarginContainer" parent="SnackbarMargin/SnackbarBackgroundPanel" unique_id=206912496]
+[node name="RootButtonsMargin" type="MarginContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel" unique_id=206912496]
 layout_mode = 2
 theme_override_constants/margin_top = -88
 
-[node name="RootButtonsHBox" type="HBoxContainer" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin" unique_id=2055758091]
+[node name="RootButtonsHBox" type="HBoxContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin" unique_id=2055758091]
 layout_mode = 2
 alignment = 1
 
-[node name="LeftButtonsMargin" type="MarginContainer" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1169139570]
+[node name="LeftButtonsMargin" type="MarginContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1169139570]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_top = 95
 theme_override_constants/margin_bottom = 10
 
-[node name="LeftButtonsHBox" type="HBoxContainer" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin" unique_id=265577796]
+[node name="LeftButtonsHBox" type="HBoxContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin" unique_id=265577796]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="ShopButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox" unique_id=2017793880 instance=ExtResource("1_fdalm")]
+[node name="ShopButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox" unique_id=2017793880 instance=ExtResource("1_fdalm")]
 layout_mode = 2
 button_icon = SubResource("AtlasTexture_vab1p")
 
-[node name="PremiumListener" type="Node" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" unique_id=663805897]
+[node name="PremiumListener" type="Node" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" unique_id=663805897]
 script = ExtResource("4_iohvl")
 
-[node name="SettingsButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox" unique_id=397764431 instance=ExtResource("1_fdalm")]
+[node name="SettingsButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox" unique_id=397764431 instance=ExtResource("1_fdalm")]
 layout_mode = 2
 button_icon = SubResource("AtlasTexture_04j7s")
 
-[node name="PlayButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1283492985 instance=ExtResource("1_fdalm")]
+[node name="PlayButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1283492985 instance=ExtResource("1_fdalm")]
 layout_mode = 2
 
-[node name="SnackbarShadowMargin" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="0" unique_id=1432862430]
+[node name="SnackbarShadowMargin" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="0" unique_id=1432862430]
 theme_override_constants/margin_left = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = -5
 
-[node name="SnackbarShadow" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackbarShadowMargin" index="0" unique_id=1317524065]
+[node name="SnackbarShadow" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackbarShadowMargin" index="0" unique_id=1317524065]
 theme_override_styles/panel = SubResource("StyleBoxFlat_fdalm")
 
-[node name="SnackBarButtonTexture" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="1" unique_id=185003268]
+[node name="SnackBarButtonTexture" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="1" unique_id=185003268]
 expand_mode = 0
 
-[node name="SnackBarIconMargin" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="2" unique_id=294092633]
+[node name="SnackBarIconMargin" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="2" unique_id=294092633]
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 64
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 80
 
-[node name="SnackBarButtonMargin" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="3" unique_id=1817688566]
+[node name="SnackBarButtonMargin" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" index="3" unique_id=1817688566]
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="SnackBarButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin" index="0" unique_id=673707556]
+[node name="SnackBarButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin" index="0" unique_id=673707556]
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fdalm")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vkky0")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nmrw2")
 button_pressed = true
 
-[node name="AndroidBackListener" type="Node" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton" index="0" unique_id=1580676904]
+[node name="AndroidBackListener" type="Node" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton" index="0" unique_id=1580676904]
 script = ExtResource("4_13qua")
 metadata/_custom_type_script = "uid://cbw3hbbcrgafd"
 
-[node name="RightButtonsMargin" type="MarginContainer" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1774442444]
+[node name="RightButtonsMargin" type="MarginContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox" unique_id=1774442444]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_top = 95
 theme_override_constants/margin_bottom = 10
 
-[node name="RightButtonHBox" type="HBoxContainer" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin" unique_id=1003429554]
+[node name="RightButtonHBox" type="HBoxContainer" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin" unique_id=1003429554]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="GarageButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox" unique_id=449933450 instance=ExtResource("1_fdalm")]
+[node name="GarageButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox" unique_id=449933450 instance=ExtResource("1_fdalm")]
 layout_mode = 2
 button_icon = ExtResource("6_r8vw5")
 
-[node name="LeaderboardButton" parent="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox" unique_id=216770841 instance=ExtResource("1_fdalm")]
+[node name="LeaderboardButton" parent="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox" unique_id=216770841 instance=ExtResource("1_fdalm")]
 layout_mode = 2
 button_icon = SubResource("AtlasTexture_13qua")
 
@@ -383,16 +386,16 @@ script = ExtResource("4_4v1fr")
 global_signal_name = &"snackbar_button_pressed"
 metadata/_custom_type_script = "uid://lu4gei6pype6"
 
-[connection signal="snackbar_button_pressed" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" to="." method="_on_snackbar_button_pressed" binds= [3]]
-[connection signal="premium_purchase_successful" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton/PremiumListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="set_disabled" binds= [true]]
-[connection signal="premium_status_found" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton/PremiumListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="set_disabled"]
-[connection signal="snackbar_button_pressed" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/SettingsButton" to="." method="_on_snackbar_button_pressed" binds= [2]]
-[connection signal="snackbar_button_pressed" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" to="." method="_on_snackbar_button_pressed" binds= [0]]
-[connection signal="back_requested" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="_on_button_toggled" binds= [false]]
-[connection signal="back_requested" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/SettingsButton" method="_on_button_toggled" binds= [false]]
-[connection signal="back_requested" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/GarageButton" method="_on_button_toggled" binds= [false]]
-[connection signal="back_requested" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/LeaderboardButton" method="_on_button_toggled" binds= [false]]
-[connection signal="snackbar_button_pressed" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/GarageButton" to="." method="_on_snackbar_button_pressed" binds= [4]]
-[connection signal="snackbar_button_pressed" from="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/LeaderboardButton" to="." method="_on_snackbar_button_pressed" binds= [1]]
+[connection signal="snackbar_button_pressed" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" to="." method="_on_snackbar_button_pressed" binds= [3]]
+[connection signal="premium_purchase_successful" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton/PremiumListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="set_disabled" binds= [true]]
+[connection signal="premium_status_found" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton/PremiumListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="set_disabled"]
+[connection signal="snackbar_button_pressed" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/SettingsButton" to="." method="_on_snackbar_button_pressed" binds= [2]]
+[connection signal="snackbar_button_pressed" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton" to="." method="_on_snackbar_button_pressed" binds= [0]]
+[connection signal="back_requested" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/ShopButton" method="_on_button_toggled" binds= [false]]
+[connection signal="back_requested" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/LeftButtonsMargin/LeftButtonsHBox/SettingsButton" method="_on_button_toggled" binds= [false]]
+[connection signal="back_requested" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/GarageButton" method="_on_button_toggled" binds= [false]]
+[connection signal="back_requested" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton/SnackBarButtonMargin/SnackBarButton/AndroidBackListener" to="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/LeaderboardButton" method="_on_button_toggled" binds= [false]]
+[connection signal="snackbar_button_pressed" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/GarageButton" to="." method="_on_snackbar_button_pressed" binds= [4]]
+[connection signal="snackbar_button_pressed" from="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/RightButtonsMargin/RightButtonHBox/LeaderboardButton" to="." method="_on_snackbar_button_pressed" binds= [1]]
 
-[editable path="SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton"]
+[editable path="SafeDisplayMarginController/SnackbarMargin/SnackbarBackgroundPanel/RootButtonsMargin/RootButtonsHBox/PlayButton"]

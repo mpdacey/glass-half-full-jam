@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://gtd6lqwjlb65" path="res://resources/fonts/Arturito Slab/arturito.ttf" id="1_3xddg"]
 [ext_resource type="Script" uid="uid://wque3schxmr1" path="res://scripts/lives_ui_controller.gd" id="1_lwv0y"]
 [ext_resource type="Texture2D" uid="uid://dkcqcpdao2v71" path="res://textures/life_icon.svg" id="1_ohavu"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="2_3q335"]
 [ext_resource type="Texture2D" uid="uid://cyt48faih1o5o" path="res://textures/starlight.png" id="4_k270f"]
 [ext_resource type="PackedScene" uid="uid://boscxn2xgn85t" path="res://scenes/ui/info_box_ui.tscn" id="4_nkiqw"]
 [ext_resource type="Resource" uid="uid://c7br0mwv1h0bp" path="res://resources/info_box_resources/out_of_lives_disclaimer_resource.tres" id="5_n0csj"]
@@ -59,7 +60,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LivesUIMargin/FuelCanisterVector:modulate")
+tracks/0/path = NodePath("SafeDisplayMarginController/LivesUIMargin/FuelCanisterVector:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -71,7 +72,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("LivesUIMargin/BanishPanel:visible")
+tracks/1/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:visible")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -83,7 +84,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("LivesUIMargin/FuelCanisterVector:visible")
+tracks/2/path = NodePath("SafeDisplayMarginController/LivesUIMargin/FuelCanisterVector:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -95,7 +96,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("LivesUIMargin/LivesHBox:modulate")
+tracks/3/path = NodePath("SafeDisplayMarginController/LivesUIMargin/LivesHBox:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -107,7 +108,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:scale")
+tracks/4/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -119,7 +120,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:scale")
+tracks/5/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -131,7 +132,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:scale")
+tracks/6/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -143,7 +144,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:rotation")
+tracks/7/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -155,7 +156,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:rotation")
+tracks/8/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -167,7 +168,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:rotation")
+tracks/9/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -179,7 +180,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_right")
+tracks/10/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_right")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -191,7 +192,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_left")
+tracks/11/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_left")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -203,7 +204,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_top")
+tracks/12/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_top")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -215,7 +216,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_bottom")
+tracks/13/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_bottom")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -227,7 +228,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_left")
+tracks/14/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_left")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -239,7 +240,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_right")
+tracks/15/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_right")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -254,7 +255,7 @@ resource_name = "banish"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LivesUIMargin/BanishPanel:visible")
+tracks/0/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -266,7 +267,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("LivesUIMargin/BanishPanel:self_modulate:a")
+tracks/1/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:self_modulate:a")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -277,7 +278,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("LivesUIMargin/FuelCanisterVector:visible")
+tracks/2/path = NodePath("SafeDisplayMarginController/LivesUIMargin/FuelCanisterVector:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -289,7 +290,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("LivesUIMargin/LivesHBox:modulate")
+tracks/3/path = NodePath("SafeDisplayMarginController/LivesUIMargin/LivesHBox:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -301,7 +302,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:scale")
+tracks/4/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -313,7 +314,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:scale")
+tracks/5/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -325,7 +326,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:scale")
+tracks/6/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -337,7 +338,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:rotation")
+tracks/7/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1/Twinkle1:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -349,7 +350,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:rotation")
+tracks/8/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2/Twinkle2:rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -361,7 +362,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:rotation")
+tracks/9/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3/Twinkle3:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -373,7 +374,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_right")
+tracks/10/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_right")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -385,7 +386,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_left")
+tracks/11/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:border_width_left")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -397,7 +398,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_top")
+tracks/12/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_top")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -409,7 +410,7 @@ tracks/12/keys = {
 tracks/13/type = "value"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_bottom")
+tracks/13/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_bottom")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -421,7 +422,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_left")
+tracks/14/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_left")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -433,7 +434,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_right")
+tracks/15/path = NodePath("SafeDisplayMarginController/LivesUIMargin/BanishPanel:theme_override_styles/panel:expand_margin_right")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -464,7 +465,7 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("LivesUIMargin/FuelCanisterVector:modulate")
+tracks/0/path = NodePath("SafeDisplayMarginController/LivesUIMargin/FuelCanisterVector:modulate")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -484,38 +485,43 @@ _data = {
 [node name="LivesUI" type="CanvasLayer" unique_id=960510652 node_paths=PackedStringArray("lives_label", "regen_timer_label")]
 process_mode = 3
 script = ExtResource("1_lwv0y")
-lives_label = NodePath("LivesUIMargin/LivesHBox/ContentHBox/LivesLabel")
-regen_timer_label = NodePath("LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel/RegenTimerMargin/RegenTimerLabel")
+lives_label = NodePath("SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox/LivesLabel")
+regen_timer_label = NodePath("SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel/RegenTimerMargin/RegenTimerLabel")
 
-[node name="LivesUIMargin" type="MarginContainer" parent="." unique_id=1333731274]
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="." unique_id=805785527]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -360.0
-offset_bottom = 133.0
+offset_left = -380.0
+offset_bottom = 158.0
 grow_horizontal = 0
+script = ExtResource("2_3q335")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="LivesUIMargin" type="MarginContainer" parent="SafeDisplayMarginController" unique_id=1333731274]
+layout_mode = 2
 theme = SubResource("Theme_lwv0y")
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 
-[node name="FuelCanisterVector" type="TextureRect" parent="LivesUIMargin" unique_id=1954883483]
+[node name="FuelCanisterVector" type="TextureRect" parent="SafeDisplayMarginController/LivesUIMargin" unique_id=1954883483]
 modulate = Color(0.93244433, 0.13497174, 0.05580964, 1)
 layout_mode = 2
 texture = ExtResource("1_ohavu")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="LivesHBox" type="MarginContainer" parent="LivesUIMargin" unique_id=2011767711]
+[node name="LivesHBox" type="MarginContainer" parent="SafeDisplayMarginController/LivesUIMargin" unique_id=2011767711]
 layout_mode = 2
 theme_override_constants/margin_left = 57
 theme_override_constants/margin_top = 28
 theme_override_constants/margin_bottom = -12
 
-[node name="ContentHBox" type="HBoxContainer" parent="LivesUIMargin/LivesHBox" unique_id=1049560021]
+[node name="ContentHBox" type="HBoxContainer" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox" unique_id=1049560021]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="LivesLabel" type="Label" parent="LivesUIMargin/LivesHBox/ContentHBox" unique_id=8591788]
+[node name="LivesLabel" type="Label" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox" unique_id=8591788]
 custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "0"
@@ -523,24 +529,24 @@ label_settings = SubResource("LabelSettings_3xddg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RegenTimerPanelMargin" type="MarginContainer" parent="LivesUIMargin/LivesHBox/ContentHBox" unique_id=1041234927]
+[node name="RegenTimerPanelMargin" type="MarginContainer" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox" unique_id=1041234927]
 layout_mode = 2
 theme_override_constants/margin_left = -40
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_bottom = 21
 
-[node name="RegenTimerPanel" type="PanelContainer" parent="LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin" unique_id=1963439175]
+[node name="RegenTimerPanel" type="PanelContainer" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin" unique_id=1963439175]
 z_index = -1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lwv0y")
 
-[node name="RegenTimerMargin" type="MarginContainer" parent="LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel" unique_id=1538138591]
+[node name="RegenTimerMargin" type="MarginContainer" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel" unique_id=1538138591]
 layout_mode = 2
 theme_override_constants/margin_top = -6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = -10
 
-[node name="RegenTimerLabel" type="Label" parent="LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel/RegenTimerMargin" unique_id=1111906910]
+[node name="RegenTimerLabel" type="Label" parent="SafeDisplayMarginController/LivesUIMargin/LivesHBox/ContentHBox/RegenTimerPanelMargin/RegenTimerPanel/RegenTimerMargin" unique_id=1111906910]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -550,13 +556,13 @@ label_settings = SubResource("LabelSettings_nkiqw")
 vertical_alignment = 2
 uppercase = true
 
-[node name="BanishPanel" type="Panel" parent="LivesUIMargin" unique_id=1084346219]
+[node name="BanishPanel" type="Panel" parent="SafeDisplayMarginController/LivesUIMargin" unique_id=1084346219]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3q335")
 
-[node name="TwinklesMargin" type="MarginContainer" parent="LivesUIMargin/BanishPanel" unique_id=149620218]
+[node name="TwinklesMargin" type="MarginContainer" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel" unique_id=149620218]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -564,15 +570,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TwinklesHBox" type="HBoxContainer" parent="LivesUIMargin/BanishPanel/TwinklesMargin" unique_id=365430720]
+[node name="TwinklesHBox" type="HBoxContainer" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin" unique_id=365430720]
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="TwinkleAnchor1" type="Control" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=227600982]
+[node name="TwinkleAnchor1" type="Control" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=227600982]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Twinkle1" type="TextureRect" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1" unique_id=1005947879]
+[node name="Twinkle1" type="TextureRect" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor1" unique_id=1005947879]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -588,11 +594,11 @@ grow_vertical = 2
 pivot_offset = Vector2(256, 256)
 texture = ExtResource("4_k270f")
 
-[node name="TwinkleAnchor2" type="Control" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=163224155]
+[node name="TwinkleAnchor2" type="Control" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=163224155]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Twinkle2" type="TextureRect" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2" unique_id=24588059]
+[node name="Twinkle2" type="TextureRect" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor2" unique_id=24588059]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -608,11 +614,11 @@ grow_vertical = 2
 pivot_offset = Vector2(256, 256)
 texture = ExtResource("4_k270f")
 
-[node name="TwinkleAnchor3" type="Control" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=1999588536]
+[node name="TwinkleAnchor3" type="Control" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox" unique_id=1999588536]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Twinkle3" type="TextureRect" parent="LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3" unique_id=923142263]
+[node name="Twinkle3" type="TextureRect" parent="SafeDisplayMarginController/LivesUIMargin/BanishPanel/TwinklesMargin/TwinklesHBox/TwinkleAnchor3" unique_id=923142263]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

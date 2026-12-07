@@ -986,7 +986,7 @@ offset_transform_enabled = true
 theme_override_constants/margin_top = 200
 
 [node name="Logo" type="TextureRect" parent="TitleCanvasLayer/SafeDisplayMarginController/MarginContainer" unique_id=687963834]
-custom_minimum_size = Vector2(800, 0)
+custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -1028,7 +1028,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -500)
+offset_transform_position = Vector2(0, -400)
 offset_transform_scale = Vector2(2, 2)
 offset_transform_visual_only = false
 text = "Tap to play"

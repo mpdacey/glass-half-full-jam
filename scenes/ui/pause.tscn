@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bcdlgci6a3vwr"]
 
 [ext_resource type="Texture2D" uid="uid://bj5bhv0qlvq3r" path="res://textures/pause_menu/play_cube.png" id="1_k23cl"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="1_yqxs4"]
 [ext_resource type="Texture2D" uid="uid://beqqdeg13gv2k" path="res://textures/pause_menu/music_cube_enabled.png" id="2_4x8ym"]
 [ext_resource type="Texture2D" uid="uid://d1jraggcwab1r" path="res://textures/pause_menu/power_cube.png" id="2_qgos8"]
 [ext_resource type="Script" uid="uid://dqkhlso6i86dv" path="res://scripts/ornament_string_path_renderer.gd" id="3_825jt"]
@@ -61,7 +62,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Foreground:position:y")
+tracks/1/path = NodePath("SafeDisplayMarginController/Foreground:offset_transform_position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -72,7 +73,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Foreground:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/Foreground:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -84,7 +85,7 @@ tracks/2/keys = {
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Foreground/PlayButton:position:x")
+tracks/3/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_position:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -95,7 +96,7 @@ tracks/3/keys = {
 tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Foreground/PlayButton:position:y")
+tracks/4/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_position:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -106,7 +107,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Foreground/PlayButton:rotation")
+tracks/5/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -118,7 +119,7 @@ tracks/5/keys = {
 tracks/6/type = "bezier"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Foreground/SoundButton:position:x")
+tracks/6/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_position:x")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -129,7 +130,7 @@ tracks/6/keys = {
 tracks/7/type = "bezier"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Foreground/SoundButton:position:y")
+tracks/7/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_position:y")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -140,7 +141,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Foreground/SoundButton:rotation")
+tracks/8/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -152,7 +153,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Foreground/MusicButton:rotation")
+tracks/9/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:rotation")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -164,7 +165,7 @@ tracks/9/keys = {
 tracks/10/type = "bezier"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Foreground/MusicButton:position:x")
+tracks/10/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_position:x")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -175,7 +176,7 @@ tracks/10/keys = {
 tracks/11/type = "bezier"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Foreground/MusicButton:position:y")
+tracks/11/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_position:y")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -186,7 +187,7 @@ tracks/11/keys = {
 tracks/12/type = "bezier"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Foreground/QuitButton:position:x")
+tracks/12/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_position:x")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -197,7 +198,7 @@ tracks/12/keys = {
 tracks/13/type = "bezier"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Foreground/QuitButton:position:y")
+tracks/13/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_position:y")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -208,7 +209,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Foreground/QuitButton:rotation")
+tracks/14/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_rotation")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -220,7 +221,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("Foreground/Mirror:position")
+tracks/15/path = NodePath("SafeDisplayMarginController/Foreground/Mirror:offset_transform_position")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -232,290 +233,242 @@ tracks/15/keys = {
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("Foreground/PlayButton:position")
+tracks/16/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:button_mask")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-128.5, 332.6)]
+"update": 1,
+"values": [1]
 }
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("Foreground/MusicButton:position")
+tracks/17/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:button_mask")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(21, 595.3333)]
+"update": 1,
+"values": [1]
 }
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("Foreground/SoundButton:position")
+tracks/18/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:button_mask")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-295, 593.3333)]
+"update": 1,
+"values": [1]
 }
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("Foreground/QuitButton:position")
+tracks/19/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:button_mask")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-121.485, 900)]
+"update": 1,
+"values": [1]
 }
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("Foreground/PlayButton:button_mask")
+tracks/20/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:mouse_default_cursor_shape")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [2]
 }
 tracks/21/type = "value"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath("Foreground/MusicButton:button_mask")
+tracks/21/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:mouse_default_cursor_shape")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [2]
 }
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath("Foreground/SoundButton:button_mask")
+tracks/22/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:mouse_default_cursor_shape")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [2]
 }
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("Foreground/QuitButton:button_mask")
+tracks/23/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:mouse_default_cursor_shape")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [2]
 }
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("Foreground/PlayButton:mouse_default_cursor_shape")
+tracks/24/path = NodePath("SafeDisplayMarginController/Foreground/QuitNodes/QuitOverlay:modulate")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/25/type = "value"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("Foreground/MusicButton:mouse_default_cursor_shape")
+tracks/25/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/out")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
+"update": 0,
+"values": [Vector2(61.22063, 59.89836)]
 }
-tracks/26/type = "value"
+tracks/26/type = "bezier"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("Foreground/SoundButton:mouse_default_cursor_shape")
+tracks/26/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/position:x")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
-tracks/27/type = "value"
+tracks/27/type = "bezier"
 tracks/27/imported = false
 tracks/27/enabled = true
-tracks/27/path = NodePath("Foreground/QuitButton:mouse_default_cursor_shape")
+tracks/27/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/position:y")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [2]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
-tracks/28/type = "value"
+tracks/28/type = "bezier"
 tracks/28/imported = false
 tracks/28/enabled = true
-tracks/28/path = NodePath("Foreground/QuitNodes/QuitOverlay:modulate")
+tracks/28/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/position:x")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-185.42139, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
-tracks/29/type = "value"
+tracks/29/type = "bezier"
 tracks/29/imported = false
 tracks/29/enabled = true
-tracks/29/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/out")
+tracks/29/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/position:y")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(61.22063, 59.89836)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-140.59912, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 tracks/30/type = "bezier"
 tracks/30/imported = false
 tracks/30/enabled = true
-tracks/30/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/position:x")
+tracks/30/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/position:x")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(364.8382, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/31/type = "bezier"
 tracks/31/imported = false
 tracks/31/enabled = true
-tracks/31/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/position:y")
+tracks/31/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/position:y")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(-229.70853, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/32/type = "bezier"
 tracks/32/imported = false
 tracks/32/enabled = true
-tracks/32/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/position:x")
+tracks/32/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/position:x")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-185.42139, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/33/type = "bezier"
 tracks/33/imported = false
 tracks/33/enabled = true
-tracks/33/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/position:y")
+tracks/33/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/position:y")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-140.59912, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/34/type = "bezier"
-tracks/34/imported = false
-tracks/34/enabled = true
-tracks/34/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/position:x")
-tracks/34/interp = 1
-tracks/34/loop_wrap = true
-tracks/34/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(364.8382, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/35/type = "bezier"
-tracks/35/imported = false
-tracks/35/enabled = true
-tracks/35/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/position:y")
-tracks/35/interp = 1
-tracks/35/loop_wrap = true
-tracks/35/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-229.70853, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/36/type = "bezier"
-tracks/36/imported = false
-tracks/36/enabled = true
-tracks/36/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/position:x")
-tracks/36/interp = 1
-tracks/36/loop_wrap = true
-tracks/36/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/37/type = "bezier"
-tracks/37/imported = false
-tracks/37/enabled = true
-tracks/37/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/position:y")
-tracks/37/interp = 1
-tracks/37/loop_wrap = true
-tracks/37/keys = {
-"handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(-314.9923, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
-tracks/38/type = "value"
-tracks/38/imported = false
-tracks/38/enabled = true
-tracks/38/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/out")
-tracks/38/interp = 1
-tracks/38/loop_wrap = true
-tracks/38/keys = {
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/out")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
 }
-tracks/39/type = "value"
-tracks/39/imported = false
-tracks/39/enabled = true
-tracks/39/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/out")
-tracks/39/interp = 1
-tracks/39/loop_wrap = true
-tracks/39/keys = {
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/out")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
 }
-tracks/40/type = "value"
-tracks/40/imported = false
-tracks/40/enabled = true
-tracks/40/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/out")
-tracks/40/interp = 1
-tracks/40/loop_wrap = true
-tracks/40/keys = {
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/out")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -546,7 +499,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Foreground:position:y")
+tracks/1/path = NodePath("SafeDisplayMarginController/Foreground:offset_transform_position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -557,7 +510,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Foreground:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/Foreground:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -569,7 +522,7 @@ tracks/2/keys = {
 tracks/3/type = "bezier"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Foreground/PlayButton:position:x")
+tracks/3/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_position:x")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -580,7 +533,7 @@ tracks/3/keys = {
 tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Foreground/PlayButton:position:y")
+tracks/4/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_position:y")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -591,7 +544,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Foreground/PlayButton:rotation")
+tracks/5/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -603,7 +556,7 @@ tracks/5/keys = {
 tracks/6/type = "bezier"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Foreground/QuitButton:position:x")
+tracks/6/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_position:x")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -614,7 +567,7 @@ tracks/6/keys = {
 tracks/7/type = "bezier"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Foreground/QuitButton:position:y")
+tracks/7/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_position:y")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -625,7 +578,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Foreground/QuitButton:rotation")
+tracks/8/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_rotation")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -637,7 +590,7 @@ tracks/8/keys = {
 tracks/9/type = "bezier"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Foreground/SoundButton:position:x")
+tracks/9/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_position:x")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -648,7 +601,7 @@ tracks/9/keys = {
 tracks/10/type = "bezier"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Foreground/SoundButton:position:y")
+tracks/10/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_position:y")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -659,7 +612,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Foreground/SoundButton:rotation")
+tracks/11/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_rotation")
 tracks/11/interp = 2
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -671,7 +624,7 @@ tracks/11/keys = {
 tracks/12/type = "bezier"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Foreground/MusicButton:position:x")
+tracks/12/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_position:x")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -682,7 +635,7 @@ tracks/12/keys = {
 tracks/13/type = "bezier"
 tracks/13/imported = false
 tracks/13/enabled = true
-tracks/13/path = NodePath("Foreground/MusicButton:position:y")
+tracks/13/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_position:y")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
@@ -693,7 +646,7 @@ tracks/13/keys = {
 tracks/14/type = "value"
 tracks/14/imported = false
 tracks/14/enabled = true
-tracks/14/path = NodePath("Foreground/MusicButton:rotation")
+tracks/14/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_rotation")
 tracks/14/interp = 2
 tracks/14/loop_wrap = true
 tracks/14/keys = {
@@ -705,7 +658,7 @@ tracks/14/keys = {
 tracks/15/type = "value"
 tracks/15/imported = false
 tracks/15/enabled = true
-tracks/15/path = NodePath("Foreground/Mirror:position")
+tracks/15/path = NodePath("SafeDisplayMarginController/Foreground/Mirror:offset_transform_position")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
@@ -717,7 +670,7 @@ tracks/15/keys = {
 tracks/16/type = "value"
 tracks/16/imported = false
 tracks/16/enabled = true
-tracks/16/path = NodePath("Foreground/PlayButton:button_mask")
+tracks/16/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:button_mask")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
@@ -729,7 +682,7 @@ tracks/16/keys = {
 tracks/17/type = "value"
 tracks/17/imported = false
 tracks/17/enabled = true
-tracks/17/path = NodePath("Foreground/MusicButton:button_mask")
+tracks/17/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:button_mask")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
@@ -741,7 +694,7 @@ tracks/17/keys = {
 tracks/18/type = "value"
 tracks/18/imported = false
 tracks/18/enabled = true
-tracks/18/path = NodePath("Foreground/SoundButton:button_mask")
+tracks/18/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:button_mask")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
@@ -753,7 +706,7 @@ tracks/18/keys = {
 tracks/19/type = "value"
 tracks/19/imported = false
 tracks/19/enabled = true
-tracks/19/path = NodePath("Foreground/QuitButton:button_mask")
+tracks/19/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:button_mask")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
@@ -765,7 +718,7 @@ tracks/19/keys = {
 tracks/20/type = "value"
 tracks/20/imported = false
 tracks/20/enabled = true
-tracks/20/path = NodePath("Foreground/PlayButton:mouse_default_cursor_shape")
+tracks/20/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:mouse_default_cursor_shape")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
@@ -777,7 +730,7 @@ tracks/20/keys = {
 tracks/21/type = "value"
 tracks/21/imported = false
 tracks/21/enabled = true
-tracks/21/path = NodePath("Foreground/MusicButton:mouse_default_cursor_shape")
+tracks/21/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:mouse_default_cursor_shape")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
@@ -789,7 +742,7 @@ tracks/21/keys = {
 tracks/22/type = "value"
 tracks/22/imported = false
 tracks/22/enabled = true
-tracks/22/path = NodePath("Foreground/SoundButton:mouse_default_cursor_shape")
+tracks/22/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:mouse_default_cursor_shape")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
@@ -801,7 +754,7 @@ tracks/22/keys = {
 tracks/23/type = "value"
 tracks/23/imported = false
 tracks/23/enabled = true
-tracks/23/path = NodePath("Foreground/QuitButton:mouse_default_cursor_shape")
+tracks/23/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:mouse_default_cursor_shape")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
@@ -813,7 +766,7 @@ tracks/23/keys = {
 tracks/24/type = "value"
 tracks/24/imported = false
 tracks/24/enabled = true
-tracks/24/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/out")
+tracks/24/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/out")
 tracks/24/interp = 2
 tracks/24/loop_wrap = true
 tracks/24/keys = {
@@ -825,7 +778,7 @@ tracks/24/keys = {
 tracks/25/type = "bezier"
 tracks/25/imported = false
 tracks/25/enabled = true
-tracks/25/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/position:x")
+tracks/25/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/position:x")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
@@ -836,7 +789,7 @@ tracks/25/keys = {
 tracks/26/type = "bezier"
 tracks/26/imported = false
 tracks/26/enabled = true
-tracks/26/path = NodePath("Foreground/PlayButton/PlayPath:curve:point_0/position:y")
+tracks/26/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton/PlayPath:curve:point_0/position:y")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
@@ -847,7 +800,7 @@ tracks/26/keys = {
 tracks/27/type = "bezier"
 tracks/27/imported = false
 tracks/27/enabled = true
-tracks/27/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/position:x")
+tracks/27/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/position:x")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
@@ -858,7 +811,7 @@ tracks/27/keys = {
 tracks/28/type = "bezier"
 tracks/28/imported = false
 tracks/28/enabled = true
-tracks/28/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/position:y")
+tracks/28/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/position:y")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
@@ -869,7 +822,7 @@ tracks/28/keys = {
 tracks/29/type = "bezier"
 tracks/29/imported = false
 tracks/29/enabled = true
-tracks/29/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/position:x")
+tracks/29/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/position:x")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
@@ -880,7 +833,7 @@ tracks/29/keys = {
 tracks/30/type = "bezier"
 tracks/30/imported = false
 tracks/30/enabled = true
-tracks/30/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/position:y")
+tracks/30/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/position:y")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
@@ -891,7 +844,7 @@ tracks/30/keys = {
 tracks/31/type = "bezier"
 tracks/31/imported = false
 tracks/31/enabled = true
-tracks/31/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/position:x")
+tracks/31/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/position:x")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
@@ -902,7 +855,7 @@ tracks/31/keys = {
 tracks/32/type = "bezier"
 tracks/32/imported = false
 tracks/32/enabled = true
-tracks/32/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/position:y")
+tracks/32/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/position:y")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
@@ -913,7 +866,7 @@ tracks/32/keys = {
 tracks/33/type = "value"
 tracks/33/imported = false
 tracks/33/enabled = true
-tracks/33/path = NodePath("Foreground/MusicButton/MusicPath:curve:point_0/out")
+tracks/33/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton/MusicPath:curve:point_0/out")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
@@ -925,7 +878,7 @@ tracks/33/keys = {
 tracks/34/type = "value"
 tracks/34/imported = false
 tracks/34/enabled = true
-tracks/34/path = NodePath("Foreground/SoundButton/SoundPath:curve:point_0/out")
+tracks/34/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton/SoundPath:curve:point_0/out")
 tracks/34/interp = 1
 tracks/34/loop_wrap = true
 tracks/34/keys = {
@@ -937,7 +890,7 @@ tracks/34/keys = {
 tracks/35/type = "value"
 tracks/35/imported = false
 tracks/35/enabled = true
-tracks/35/path = NodePath("Foreground/QuitButton/QuitPath:curve:point_0/out")
+tracks/35/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton/QuitPath:curve:point_0/out")
 tracks/35/interp = 1
 tracks/35/loop_wrap = true
 tracks/35/keys = {
@@ -983,7 +936,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Foreground:modulate")
+tracks/1/path = NodePath("SafeDisplayMarginController/Foreground:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1023,7 +976,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Foreground/Mirror:position")
+tracks/4/path = NodePath("SafeDisplayMarginController/Foreground/Mirror:offset_transform_position")
 tracks/4/interp = 2
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1035,7 +988,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Foreground/PlayButton:position")
+tracks/5/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:offset_transform_position")
 tracks/5/interp = 2
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1047,7 +1000,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Foreground/MusicButton:position")
+tracks/6/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:offset_transform_position")
 tracks/6/interp = 2
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -1059,7 +1012,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Foreground/SoundButton:position")
+tracks/7/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:offset_transform_position")
 tracks/7/interp = 2
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -1071,7 +1024,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("Foreground/QuitButton:position")
+tracks/8/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:offset_transform_position")
 tracks/8/interp = 2
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -1083,7 +1036,7 @@ tracks/8/keys = {
 tracks/9/type = "value"
 tracks/9/imported = false
 tracks/9/enabled = true
-tracks/9/path = NodePath("Foreground/PlayButton:button_mask")
+tracks/9/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:button_mask")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
@@ -1095,7 +1048,7 @@ tracks/9/keys = {
 tracks/10/type = "value"
 tracks/10/imported = false
 tracks/10/enabled = true
-tracks/10/path = NodePath("Foreground/MusicButton:button_mask")
+tracks/10/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:button_mask")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
@@ -1107,7 +1060,7 @@ tracks/10/keys = {
 tracks/11/type = "value"
 tracks/11/imported = false
 tracks/11/enabled = true
-tracks/11/path = NodePath("Foreground/SoundButton:button_mask")
+tracks/11/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:button_mask")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
@@ -1119,7 +1072,7 @@ tracks/11/keys = {
 tracks/12/type = "value"
 tracks/12/imported = false
 tracks/12/enabled = true
-tracks/12/path = NodePath("Foreground/QuitButton:button_mask")
+tracks/12/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:button_mask")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
@@ -1149,7 +1102,7 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Foreground/QuitButton:button_mask")
+tracks/0/path = NodePath("SafeDisplayMarginController/Foreground/QuitButton:button_mask")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -1161,7 +1114,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Foreground/SoundButton:button_mask")
+tracks/1/path = NodePath("SafeDisplayMarginController/Foreground/SoundButton:button_mask")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -1173,7 +1126,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Foreground/MusicButton:button_mask")
+tracks/2/path = NodePath("SafeDisplayMarginController/Foreground/MusicButton:button_mask")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -1185,7 +1138,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Foreground/PlayButton:button_mask")
+tracks/3/path = NodePath("SafeDisplayMarginController/Foreground/PlayButton:button_mask")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -1197,7 +1150,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Foreground/QuitNodes/QuitOverlay:modulate")
+tracks/4/path = NodePath("SafeDisplayMarginController/Foreground/QuitNodes/QuitOverlay:modulate")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -1209,7 +1162,7 @@ tracks/4/keys = {
 tracks/5/type = "method"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Foreground/QuitNodes/LoadTitleSceneEmitter")
+tracks/5/path = NodePath("SafeDisplayMarginController/Foreground/QuitNodes/LoadTitleSceneEmitter")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -1269,37 +1222,40 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.020833338, 0.05, 0.31764707)
 
-[node name="Foreground" type="Control" parent="." unique_id=1152812324]
-layout_mode = 3
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -4.0
-offset_right = -4.0
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="." unique_id=243295267]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(1.1, 1.1)
+grow_vertical = 2
+script = ExtResource("1_yqxs4")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
 
-[node name="PlayButton" type="TextureButton" parent="Foreground" unique_id=1130779287]
+[node name="Foreground" type="Control" parent="SafeDisplayMarginController" unique_id=1152812324]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+
+[node name="PlayButton" type="TextureButton" parent="SafeDisplayMarginController/Foreground" unique_id=1130779287]
 process_mode = 2
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.096
-anchor_bottom = 0.119
-offset_left = -128.5
-offset_top = 332.6
-offset_right = 173.5
-offset_bottom = 634.6057
-pivot_offset = Vector2(150.0976, 53.780945)
+layout_mode = 0
+offset_right = 302.0
+offset_bottom = 302.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-128.5, 345)
+offset_transform_pivot = Vector2(150.0976, 53.780945)
+offset_transform_visual_only = false
 mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("1_k23cl")
 
-[node name="PlayPath" type="Path2D" parent="Foreground/PlayButton" unique_id=721913609 node_paths=PackedStringArray("line")]
+[node name="PlayPath" type="Path2D" parent="SafeDisplayMarginController/Foreground/PlayButton" unique_id=721913609 node_paths=PackedStringArray("line")]
 curve = SubResource("Curve2D_vfyr0")
 script = ExtResource("3_825jt")
 line = NodePath("Line2D")
 
-[node name="Line2D" type="Line2D" parent="Foreground/PlayButton/PlayPath" unique_id=620995400]
+[node name="Line2D" type="Line2D" parent="SafeDisplayMarginController/Foreground/PlayButton/PlayPath" unique_id=620995400]
 modulate = Color(0.77349997, 0.85, 0.810475, 1)
 z_index = -1
 texture_repeat = 2
@@ -1308,36 +1264,34 @@ width = 16.0
 texture = ExtResource("4_vfyr0")
 texture_mode = 1
 
-[node name="ButtonPulser" type="Node" parent="Foreground/PlayButton" unique_id=1916631828]
+[node name="ButtonPulser" type="Node" parent="SafeDisplayMarginController/Foreground/PlayButton" unique_id=1916631828]
 script = ExtResource("4_ptotp")
 metadata/_custom_type_script = "uid://c1y1bharsm1gg"
 
-[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="Foreground/PlayButton" unique_id=1756957685]
+[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="SafeDisplayMarginController/Foreground/PlayButton" unique_id=1756957685]
 script = ExtResource("5_yqxs4")
 metadata/_custom_type_script = "uid://c06upmga0mif1"
 
-[node name="MusicButton" type="TextureButton" parent="Foreground" unique_id=1796257237]
+[node name="MusicButton" type="TextureButton" parent="SafeDisplayMarginController/Foreground" unique_id=1796257237]
 process_mode = 2
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.096
-anchor_bottom = 0.119
-offset_left = 21.0
-offset_top = 595.3333
-offset_right = 330.00018
-offset_bottom = 917.3334
-pivot_offset = Vector2(136.66663, 69.93465)
+layout_mode = 0
+offset_right = 309.0
+offset_bottom = 322.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(21, 595.3333)
+offset_transform_pivot = Vector2(136.66663, 69.93465)
+offset_transform_visual_only = false
 mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("2_4x8ym")
 texture_pressed = ExtResource("3_hi21p")
 
-[node name="MusicPath" type="Path2D" parent="Foreground/MusicButton" unique_id=1810765751 node_paths=PackedStringArray("line")]
+[node name="MusicPath" type="Path2D" parent="SafeDisplayMarginController/Foreground/MusicButton" unique_id=1810765751 node_paths=PackedStringArray("line")]
 curve = SubResource("Curve2D_rkf7u")
 script = ExtResource("3_825jt")
 line = NodePath("Line2D")
 
-[node name="Line2D" type="Line2D" parent="Foreground/MusicButton/MusicPath" unique_id=1657541594]
+[node name="Line2D" type="Line2D" parent="SafeDisplayMarginController/Foreground/MusicButton/MusicPath" unique_id=1657541594]
 modulate = Color(0.7735, 0.844025, 0.91, 1)
 z_index = -1
 texture_repeat = 2
@@ -1346,36 +1300,34 @@ width = 16.0
 texture = ExtResource("4_vfyr0")
 texture_mode = 1
 
-[node name="ButtonPulser" type="Node" parent="Foreground/MusicButton" unique_id=690822756]
+[node name="ButtonPulser" type="Node" parent="SafeDisplayMarginController/Foreground/MusicButton" unique_id=690822756]
 script = ExtResource("4_ptotp")
 metadata/_custom_type_script = "uid://c1y1bharsm1gg"
 
-[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="Foreground/MusicButton" unique_id=1975343527]
+[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="SafeDisplayMarginController/Foreground/MusicButton" unique_id=1975343527]
 script = ExtResource("5_yqxs4")
 metadata/_custom_type_script = "uid://c06upmga0mif1"
 
-[node name="SoundButton" type="TextureButton" parent="Foreground" unique_id=2070643547]
+[node name="SoundButton" type="TextureButton" parent="SafeDisplayMarginController/Foreground" unique_id=2070643547]
 process_mode = 2
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.096
-anchor_bottom = 0.119
-offset_left = -295.0
-offset_top = 593.3333
-offset_right = 17.0
-offset_bottom = 922.3334
-pivot_offset = Vector2(175, 69.99999)
+layout_mode = 0
+offset_right = 312.0
+offset_bottom = 329.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-295, 593.3333)
+offset_transform_pivot = Vector2(175, 69.99999)
+offset_transform_visual_only = false
 mouse_default_cursor_shape = 2
 toggle_mode = true
 texture_normal = ExtResource("3_eq7dk")
 texture_pressed = ExtResource("5_caprb")
 
-[node name="SoundPath" type="Path2D" parent="Foreground/SoundButton" unique_id=39939861 node_paths=PackedStringArray("line")]
+[node name="SoundPath" type="Path2D" parent="SafeDisplayMarginController/Foreground/SoundButton" unique_id=39939861 node_paths=PackedStringArray("line")]
 curve = SubResource("Curve2D_nps6y")
 script = ExtResource("3_825jt")
 line = NodePath("Line2D")
 
-[node name="Line2D" type="Line2D" parent="Foreground/SoundButton/SoundPath" unique_id=856268794]
+[node name="Line2D" type="Line2D" parent="SafeDisplayMarginController/Foreground/SoundButton/SoundPath" unique_id=856268794]
 modulate = Color(1, 0.95666665, 0.8, 1)
 z_index = -1
 texture_repeat = 2
@@ -1384,36 +1336,34 @@ width = 16.0
 texture = ExtResource("4_vfyr0")
 texture_mode = 1
 
-[node name="ButtonPulser" type="Node" parent="Foreground/SoundButton" unique_id=995648784]
+[node name="ButtonPulser" type="Node" parent="SafeDisplayMarginController/Foreground/SoundButton" unique_id=995648784]
 script = ExtResource("4_ptotp")
 metadata/_custom_type_script = "uid://c1y1bharsm1gg"
 
-[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="Foreground/SoundButton" unique_id=1940753490]
+[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="SafeDisplayMarginController/Foreground/SoundButton" unique_id=1940753490]
 script = ExtResource("5_yqxs4")
 metadata/_custom_type_script = "uid://c06upmga0mif1"
 
-[node name="QuitButton" type="TextureButton" parent="Foreground" unique_id=1520089251]
+[node name="QuitButton" type="TextureButton" parent="SafeDisplayMarginController/Foreground" unique_id=1520089251]
 process_mode = 2
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.096
-anchor_bottom = 0.119
-offset_left = -121.485
-offset_top = 900.0
-offset_right = 178.515
-offset_bottom = 1197.0297
-pivot_offset = Vector2(158.66663, 58.666687)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 297.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-121.485, 900)
+offset_transform_pivot = Vector2(158.66663, 58.666687)
+offset_transform_visual_only = false
 mouse_default_cursor_shape = 2
 action_mode = 0
 texture_normal = ExtResource("2_qgos8")
 
-[node name="QuitPath" type="Path2D" parent="Foreground/QuitButton" unique_id=1682056739 node_paths=PackedStringArray("line")]
+[node name="QuitPath" type="Path2D" parent="SafeDisplayMarginController/Foreground/QuitButton" unique_id=1682056739 node_paths=PackedStringArray("line")]
 z_index = -1
 curve = SubResource("Curve2D_5amhe")
 script = ExtResource("3_825jt")
 line = NodePath("Line2D")
 
-[node name="Line2D" type="Line2D" parent="Foreground/QuitButton/QuitPath" unique_id=1982636551]
+[node name="Line2D" type="Line2D" parent="SafeDisplayMarginController/Foreground/QuitButton/QuitPath" unique_id=1982636551]
 modulate = Color(0.89, 0.8277, 0.83392996, 1)
 z_index = -1
 texture_repeat = 2
@@ -1422,29 +1372,30 @@ width = 16.0
 texture = ExtResource("4_vfyr0")
 texture_mode = 1
 
-[node name="AndroidBackListener" type="Node" parent="Foreground/QuitButton" unique_id=251041471]
+[node name="AndroidBackListener" type="Node" parent="SafeDisplayMarginController/Foreground/QuitButton" unique_id=251041471]
 script = ExtResource("10_78mva")
 metadata/_custom_type_script = "uid://cbw3hbbcrgafd"
 
-[node name="ButtonPulser" type="Node" parent="Foreground/QuitButton" unique_id=2117226195]
+[node name="ButtonPulser" type="Node" parent="SafeDisplayMarginController/Foreground/QuitButton" unique_id=2117226195]
 script = ExtResource("4_ptotp")
 metadata/_custom_type_script = "uid://c1y1bharsm1gg"
 
-[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="Foreground/QuitButton" unique_id=1177044612]
+[node name="ButtonSFXApplier" type="AudioStreamPlayer" parent="SafeDisplayMarginController/Foreground/QuitButton" unique_id=1177044612]
 script = ExtResource("5_yqxs4")
 metadata/_custom_type_script = "uid://c06upmga0mif1"
 
-[node name="Mirror" type="TextureRect" parent="Foreground" unique_id=789652084]
+[node name="Mirror" type="TextureRect" parent="SafeDisplayMarginController/Foreground" unique_id=789652084]
 layout_mode = 0
-offset_left = -372.0
-offset_top = 13.333336
-offset_right = 376.0
-offset_bottom = 305.33334
+offset_right = 748.0
+offset_bottom = 292.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-372, 13.333336)
+offset_transform_visual_only = false
 texture = ExtResource("5_arkwq")
 
-[node name="QuitNodes" type="Node" parent="Foreground" unique_id=1175446600]
+[node name="QuitNodes" type="Node" parent="SafeDisplayMarginController/Foreground" unique_id=1175446600]
 
-[node name="QuitOverlay" type="ColorRect" parent="Foreground/QuitNodes" unique_id=1334169393]
+[node name="QuitOverlay" type="ColorRect" parent="SafeDisplayMarginController/Foreground/QuitNodes" unique_id=1334169393]
 visible = false
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -1459,7 +1410,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="LoadTitleSceneEmitter" type="Node" parent="Foreground/QuitNodes" unique_id=182872590]
+[node name="LoadTitleSceneEmitter" type="Node" parent="SafeDisplayMarginController/Foreground/QuitNodes" unique_id=182872590]
 script = ExtResource("8_emuhb")
 global_signal_name = &"scene_change_request_title"
 metadata/_custom_type_script = "uid://lu4gei6pype6"
@@ -1484,11 +1435,11 @@ script = ExtResource("11_fosa6")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=41734618]
 bus = &"SFX"
 
-[connection signal="pressed" from="Foreground/PlayButton" to="AnimationPlayer" method="play" binds= [&"play"]]
-[connection signal="toggled" from="Foreground/MusicButton" to="AudioToggleController" method="set_music_mute"]
-[connection signal="toggled" from="Foreground/SoundButton" to="AudioToggleController" method="set_sfx_mute"]
-[connection signal="pressed" from="Foreground/QuitButton" to="AnimationPlayer" method="play" binds= [&"quit"]]
+[connection signal="pressed" from="SafeDisplayMarginController/Foreground/PlayButton" to="AnimationPlayer" method="play" binds= [&"play"]]
+[connection signal="toggled" from="SafeDisplayMarginController/Foreground/MusicButton" to="AudioToggleController" method="set_music_mute"]
+[connection signal="toggled" from="SafeDisplayMarginController/Foreground/SoundButton" to="AudioToggleController" method="set_sfx_mute"]
+[connection signal="pressed" from="SafeDisplayMarginController/Foreground/QuitButton" to="AnimationPlayer" method="play" binds= [&"quit"]]
 [connection signal="shown" from="VisibilityListener" to="TreePauseInterfacer" method="pause_engine"]
 [connection signal="shown" from="VisibilityListener" to="AnimationPlayer" method="play" flags=3 binds= [&"pause"]]
-[connection signal="music_muted_set" from="AudioToggleController" to="Foreground/MusicButton" method="set_pressed_no_signal"]
-[connection signal="sfx_muted_set" from="AudioToggleController" to="Foreground/SoundButton" method="set_pressed_no_signal"]
+[connection signal="music_muted_set" from="AudioToggleController" to="SafeDisplayMarginController/Foreground/MusicButton" method="set_pressed_no_signal"]
+[connection signal="sfx_muted_set" from="AudioToggleController" to="SafeDisplayMarginController/Foreground/SoundButton" method="set_pressed_no_signal"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ud4k700vdj2c" path="res://scripts/options/options_ui_controller.gd" id="1_6a7a8"]
 [ext_resource type="FontFile" uid="uid://dyu4vetqihag3" path="res://resources/fonts/Digital/DigitalNormal-xO6j.otf" id="2_kpbx6"]
+[ext_resource type="Script" uid="uid://gjkkwhpct1k7" path="res://scripts/safe_display_margin_controller.gd" id="2_vrc04"]
 [ext_resource type="Texture2D" uid="uid://dd2ohluwlcntr" path="res://textures/ui/options/book.svg" id="3_3awtw"]
 [ext_resource type="PackedScene" uid="uid://45gmwxg5wpqw" path="res://scenes/ui/options/options_button.tscn" id="3_6a7a8"]
 [ext_resource type="Texture2D" uid="uid://73nwmwk5x486" path="res://textures/vector_whiteIcons.svg" id="4_ne5w5"]
@@ -33,6 +34,8 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
+expand_margin_left = 200.0
+expand_margin_right = 200.0
 expand_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84upj"]
@@ -40,6 +43,8 @@ bg_color = Color(0.3, 0.3, 0.3, 1)
 border_width_bottom = 871
 border_color = Color(0.21, 0.21, 0.21, 1)
 border_blend = true
+expand_margin_left = 200.0
+expand_margin_right = 200.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0nb3"]
 bg_color = Color(0.15, 0.15, 0.15, 1)
@@ -107,7 +112,9 @@ bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 border_width_top = 8
 border_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
 border_blend = true
+expand_margin_left = 200.0
 expand_margin_top = 4.0
+expand_margin_right = 200.0
 expand_margin_bottom = 200.0
 
 [sub_resource type="Animation" id="Animation_wfvgo"]
@@ -115,7 +122,7 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("OptionsHBox:offset_transform_position_ratio:y")
+tracks/0/path = NodePath("SafeDisplayMarginController/OptionsHBox:offset_transform_position_ratio:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -126,7 +133,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox:modulate")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -180,7 +187,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox:offset_transform_position_ratio:y")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox:offset_transform_position_ratio:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -191,7 +198,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("OptionsHBox:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/OptionsHBox:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -250,7 +257,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox:offset_transform_position_ratio:y")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox:offset_transform_position_ratio:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -261,7 +268,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("OptionsHBox:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/OptionsHBox:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -321,7 +328,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
+tracks/0/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -333,7 +340,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -345,7 +352,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
+tracks/2/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -357,7 +364,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
+tracks/3/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -402,7 +409,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -414,7 +421,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -426,7 +433,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
+tracks/3/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -438,7 +445,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
+tracks/4/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -468,7 +475,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
+tracks/1/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_position_ratio")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -480,7 +487,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
+tracks/2/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -492,7 +499,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
+tracks/3/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:offset_transform_scale")
 tracks/3/interp = 2
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -504,7 +511,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
+tracks/4/path = NodePath("SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps/CreditsBook:z_index")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -535,7 +542,7 @@ _data = {
 
 [node name="OptionsUI" type="CanvasLayer" unique_id=1528372206 node_paths=PackedStringArray("display_label", "animator")]
 script = ExtResource("1_6a7a8")
-display_label = NodePath("OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel/DisplayTextMargin/DisplayTextLabel")
+display_label = NodePath("SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel/DisplayTextMargin/DisplayTextLabel")
 animator = NodePath("OptionsAnimator")
 
 [node name="BackgroundVeil" type="ColorRect" parent="." unique_id=1675418703]
@@ -547,24 +554,29 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.1, 0.1, 0.1, 0.73333335)
 
-[node name="OptionsHBox" type="VBoxContainer" parent="." unique_id=2133097301]
+[node name="SafeDisplayMarginController" type="MarginContainer" parent="." unique_id=2109209819]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_vrc04")
+metadata/_custom_type_script = "uid://gjkkwhpct1k7"
+
+[node name="OptionsHBox" type="VBoxContainer" parent="SafeDisplayMarginController" unique_id=2133097301]
+layout_mode = 2
 offset_transform_enabled = true
 mouse_behavior_recursive = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="OptionsHBox" unique_id=266071460]
+[node name="VBoxContainer" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox" unique_id=266071460]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TopProps" type="Control" parent="OptionsHBox/VBoxContainer" unique_id=1237026164]
+[node name="TopProps" type="Control" parent="SafeDisplayMarginController/OptionsHBox/VBoxContainer" unique_id=1237026164]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CreditsBook" type="TextureRect" parent="OptionsHBox/VBoxContainer/TopProps" unique_id=554943259]
+[node name="CreditsBook" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps" unique_id=554943259]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -578,7 +590,7 @@ offset_transform_position_ratio = Vector2(0.095, 0)
 offset_transform_visual_only = false
 texture = ExtResource("3_3awtw")
 
-[node name="Antenna" type="TextureRect" parent="OptionsHBox/VBoxContainer/TopProps" unique_id=676119603]
+[node name="Antenna" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps" unique_id=676119603]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -595,7 +607,7 @@ offset_transform_position_ratio = Vector2(-0.362, 0)
 offset_transform_visual_only = false
 texture = ExtResource("4_q7mdp")
 
-[node name="RadioMic" type="TextureRect" parent="OptionsHBox/VBoxContainer/TopProps" unique_id=2018212756]
+[node name="RadioMic" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/VBoxContainer/TopProps" unique_id=2018212756]
 z_index = -1
 layout_mode = 1
 anchors_preset = 2
@@ -609,46 +621,46 @@ offset_transform_position = Vector2(0, 4)
 offset_transform_position_ratio = Vector2(0.2, 0.15)
 texture = ExtResource("5_6g4do")
 
-[node name="PanelTop" type="Panel" parent="OptionsHBox/VBoxContainer" unique_id=794273459]
+[node name="PanelTop" type="Panel" parent="SafeDisplayMarginController/OptionsHBox/VBoxContainer" unique_id=794273459]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.05
 theme_override_styles/panel = SubResource("StyleBoxFlat_42nq3")
 
-[node name="OptionsPanel" type="PanelContainer" parent="OptionsHBox" unique_id=203976926]
+[node name="OptionsPanel" type="PanelContainer" parent="SafeDisplayMarginController/OptionsHBox" unique_id=203976926]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 mouse_behavior_recursive = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_84upj")
 
-[node name="OptionsPanelMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel" unique_id=1584186665]
+[node name="OptionsPanelMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel" unique_id=1584186665]
 layout_mode = 2
 mouse_behavior_recursive = 1
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_bottom = -871
 
-[node name="OptionsPanelHBox" type="HBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin" unique_id=845050046]
+[node name="OptionsPanelHBox" type="HBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin" unique_id=845050046]
 layout_mode = 2
 
-[node name="LeftMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=1144012406]
+[node name="LeftMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=1144012406]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 12
 
-[node name="LeftVBox" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin" unique_id=1245714201]
+[node name="LeftVBox" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin" unique_id=1245714201]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="SpeakerPanel" type="Panel" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=402336019]
+[node name="SpeakerPanel" type="Panel" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=402336019]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.4
 theme_override_styles/panel = SubResource("StyleBoxFlat_d0nb3")
 
-[node name="MicInLabel" type="Label" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=937143930]
+[node name="MicInLabel" type="Label" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=937143930]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.1, 0)
@@ -656,7 +668,7 @@ text = "MIC IN"
 label_settings = SubResource("LabelSettings_68yga")
 vertical_alignment = 1
 
-[node name="MicInPortMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=1579834763]
+[node name="MicInPortMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox" unique_id=1579834763]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.6
@@ -664,7 +676,7 @@ offset_transform_enabled = true
 theme_override_constants/margin_left = -220
 theme_override_constants/margin_top = -52
 
-[node name="MicInPort" type="TextureRect" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox/MicInPortMargin" unique_id=412284003]
+[node name="MicInPort" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox/MicInPortMargin" unique_id=412284003]
 z_index = 1
 material = SubResource("CanvasItemMaterial_q7mdp")
 layout_mode = 2
@@ -675,7 +687,7 @@ texture = ExtResource("6_q7mdp")
 expand_mode = 1
 stretch_mode = 2
 
-[node name="MicInPortShadow" type="Panel" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox/MicInPortMargin/MicInPort" unique_id=1258070225]
+[node name="MicInPortShadow" type="Panel" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/LeftMargin/LeftVBox/MicInPortMargin/MicInPort" unique_id=1258070225]
 z_index = -1
 layout_mode = 0
 offset_left = 156.0
@@ -684,13 +696,13 @@ offset_right = 360.0
 offset_bottom = 257.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jn7yh")
 
-[node name="CoreVBox" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=1816386183]
+[node name="CoreVBox" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=1816386183]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 7.5
 theme_override_constants/separation = 24
 
-[node name="DisplayMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1531730573]
+[node name="DisplayMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1531730573]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.86
@@ -699,16 +711,16 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 16
 
-[node name="DisplayPanel" type="PanelContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin" unique_id=1389700807]
+[node name="DisplayPanel" type="PanelContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin" unique_id=1389700807]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gnpdt")
 
-[node name="DisplayTextMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel" unique_id=2134176624]
+[node name="DisplayTextMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel" unique_id=2134176624]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = -12
 
-[node name="DisplayTextLabel" type="RichTextLabel" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel/DisplayTextMargin" unique_id=1846887392]
+[node name="DisplayTextLabel" type="RichTextLabel" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/DisplayMargin/DisplayPanel/DisplayTextMargin" unique_id=1846887392]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_kpbx6")
 theme_override_font_sizes/normal_font_size = 100
@@ -719,38 +731,38 @@ visible_characters = 15
 visible_characters_behavior = 1
 visible_ratio = 2.142857
 
-[node name="AudioMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1033108936]
+[node name="AudioMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1033108936]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 72
 theme_override_constants/margin_right = 39
 
-[node name="AudioHBox" type="HBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin" unique_id=2066800918]
+[node name="AudioHBox" type="HBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin" unique_id=2066800918]
 layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="SoundMuteButton" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox" unique_id=661329296 instance=ExtResource("3_6a7a8")]
+[node name="SoundMuteButton" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox" unique_id=661329296 instance=ExtResource("3_6a7a8")]
 layout_mode = 2
 toggled_on_button_icon = ExtResource("5_boedx")
 toggled_off_button_icon = ExtResource("6_wuery")
 invert_visual_toggle = true
 
-[node name="MusicMuteButton" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox" unique_id=430657974 instance=ExtResource("3_6a7a8")]
+[node name="MusicMuteButton" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox" unique_id=430657974 instance=ExtResource("3_6a7a8")]
 layout_mode = 2
 toggled_on_button_icon = SubResource("AtlasTexture_liyg0")
 toggled_off_button_icon = SubResource("AtlasTexture_8jivv")
 invert_visual_toggle = true
 
-[node name="AudioToggleController" type="Node" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin" unique_id=495572078]
+[node name="AudioToggleController" type="Node" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin" unique_id=495572078]
 script = ExtResource("11_wfvgo")
 metadata/_custom_type_script = "uid://dpdcc7bh4f6ba"
 
-[node name="SnackbarButtonListener" type="Node" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" unique_id=203824575]
+[node name="SnackbarButtonListener" type="Node" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" unique_id=203824575]
 script = ExtResource("18_cta15")
 target_button_type = 2
 metadata/_custom_type_script = "uid://doy80gr0iay7o"
 
-[node name="StickyNotesMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1195339095]
+[node name="StickyNotesMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox" unique_id=1195339095]
 layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("5_ye3ti")
@@ -758,81 +770,81 @@ theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 29
 theme_override_constants/margin_right = 40
 
-[node name="StickyNotesHBox" type="HBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin" unique_id=456522807]
+[node name="StickyNotesHBox" type="HBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin" unique_id=456522807]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="CreditsButtonMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=1384618851]
+[node name="CreditsButtonMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=1384618851]
 layout_mode = 2
 size_flags_horizontal = 7
 
-[node name="CreditsButton" type="Button" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin" unique_id=2102750900]
+[node name="CreditsButton" type="Button" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin" unique_id=2102750900]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_behavior_recursive = 2
 theme = ExtResource("5_ye3ti")
 
-[node name="CreditsContentMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin" unique_id=260428782]
+[node name="CreditsContentMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin" unique_id=260428782]
 layout_mode = 2
 theme_override_constants/margin_left = 48
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 32
 
-[node name="CreditsContentVBox" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin" unique_id=237310876]
+[node name="CreditsContentVBox" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin" unique_id=237310876]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="CreditsTextureMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox" unique_id=896614847]
+[node name="CreditsTextureMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox" unique_id=896614847]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CreditsTextureRect" type="TextureRect" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox/CreditsTextureMargin" unique_id=1432025666]
+[node name="CreditsTextureRect" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox/CreditsTextureMargin" unique_id=1432025666]
 self_modulate = Color(0.1882353, 0.1882353, 0.1882353, 1)
 layout_mode = 2
 texture = SubResource("AtlasTexture_ye3ti")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="CreditsLabel" type="Label" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox" unique_id=1277212745]
+[node name="CreditsLabel" type="Label" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsContentMargin/CreditsContentVBox" unique_id=1277212745]
 layout_mode = 2
 text = "View
 Credits"
 label_settings = SubResource("LabelSettings_84upj")
 horizontal_alignment = 1
 
-[node name="PatchNotesButtonMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=842870560]
+[node name="PatchNotesButtonMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=842870560]
 layout_mode = 2
 size_flags_horizontal = 7
 
-[node name="PatchNotesButton" type="Button" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin" unique_id=718433009]
+[node name="PatchNotesButton" type="Button" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin" unique_id=718433009]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_behavior_recursive = 2
 theme = ExtResource("5_ye3ti")
 
-[node name="PatchNotesContentMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin" unique_id=571411855]
+[node name="PatchNotesContentMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin" unique_id=571411855]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 24
 
-[node name="PatchNotesContentVBox" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin" unique_id=244361566]
+[node name="PatchNotesContentVBox" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin" unique_id=244361566]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PatchNotesTextureMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox" unique_id=1093505823]
+[node name="PatchNotesTextureMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox" unique_id=1093505823]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PatchNotesTextureRect" type="TextureRect" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox/PatchNotesTextureMargin" unique_id=25730146]
+[node name="PatchNotesTextureRect" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox/PatchNotesTextureMargin" unique_id=25730146]
 self_modulate = Color(0.1882353, 0.1882353, 0.1882353, 1)
 layout_mode = 2
 texture = SubResource("AtlasTexture_cta15")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="PatchNotesLabel" type="Label" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox" unique_id=1915635251]
+[node name="PatchNotesLabel" type="Label" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesContentMargin/PatchNotesContentVBox" unique_id=1915635251]
 layout_mode = 2
 text = "View
 Update
@@ -840,55 +852,55 @@ History"
 label_settings = SubResource("LabelSettings_84upj")
 horizontal_alignment = 1
 
-[node name="PrivacyPolicyButtonMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=873788941]
+[node name="PrivacyPolicyButtonMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox" unique_id=873788941]
 layout_mode = 2
 size_flags_horizontal = 7
 
-[node name="PrivacyPolicyButton" type="Button" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin" unique_id=248304054]
+[node name="PrivacyPolicyButton" type="Button" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin" unique_id=248304054]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_behavior_recursive = 2
 theme = ExtResource("5_ye3ti")
 
-[node name="PrivacyPolicyContentMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin" unique_id=1261297495]
+[node name="PrivacyPolicyContentMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin" unique_id=1261297495]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="PrivacyPolicyContentVBox" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin" unique_id=1757470431]
+[node name="PrivacyPolicyContentVBox" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin" unique_id=1757470431]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PrivacyPolicyTextureMargin" type="MarginContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox" unique_id=1730121556]
+[node name="PrivacyPolicyTextureMargin" type="MarginContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox" unique_id=1730121556]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="PrivacyPolicyTextureRect" type="TextureRect" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox/PrivacyPolicyTextureMargin" unique_id=1120990098]
+[node name="PrivacyPolicyTextureRect" type="TextureRect" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox/PrivacyPolicyTextureMargin" unique_id=1120990098]
 self_modulate = Color(0.1882353, 0.1882353, 0.1882353, 1)
 layout_mode = 2
 texture = ExtResource("9_wuery")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="PrivacyPolicyLabel" type="Label" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox" unique_id=1502965550]
+[node name="PrivacyPolicyLabel" type="Label" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyContentMargin/PrivacyPolicyContentVBox" unique_id=1502965550]
 layout_mode = 2
 text = "Privacy
 Policy"
 label_settings = SubResource("LabelSettings_84upj")
 horizontal_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=632161290]
+[node name="VBoxContainer2" type="VBoxContainer" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox" unique_id=632161290]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=1054776601]
+[node name="Control" type="Control" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=1054776601]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="AudioSpectrum" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=40203059 instance=ExtResource("17_7bo5f")]
+[node name="AudioSpectrum" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=40203059 instance=ExtResource("17_7bo5f")]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -896,12 +908,12 @@ offset_transform_position_ratio = Vector2(0.465, 0)
 offset_transform_scale = Vector2(1.4, 1)
 theme_override_constants/separation = 20
 
-[node name="Control2" type="Control" parent="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=632353441]
+[node name="Control2" type="Control" parent="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/VBoxContainer2" unique_id=632353441]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 
-[node name="Control3" type="Panel" parent="OptionsHBox" unique_id=2077481563]
+[node name="Control3" type="Panel" parent="SafeDisplayMarginController/OptionsHBox" unique_id=2077481563]
 z_index = -1
 layout_mode = 2
 size_flags_vertical = 3
@@ -924,16 +936,16 @@ layer = 2
 visible = false
 
 [connection signal="view_credits_requested" from="." to="CreditsAnimator" method="play" binds= [&"open_credits"]]
-[connection signal="toggle_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" to="." method="_on_sound_mute_button_toggle_set"]
-[connection signal="toggle_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" to="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="set_sfx_mute"]
-[connection signal="toggle_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" to="." method="_on_music_mute_button_toggle_set"]
-[connection signal="toggle_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" to="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="set_music_mute"]
-[connection signal="music_muted_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" to="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" method="set_toggle" flags=6]
-[connection signal="sfx_muted_set" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" to="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" method="set_toggle" flags=6]
-[connection signal="target_toggled_off" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController/SnackbarButtonListener" to="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="save_audio_settings"]
-[connection signal="pressed" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsButton" to="." method="_on_credits_button_pressed"]
-[connection signal="pressed" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesButton" to="." method="_on_update_button_pressed"]
-[connection signal="pressed" from="OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyButton" to="." method="_on_privacy_policy_button_pressed"]
+[connection signal="toggle_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" to="." method="_on_sound_mute_button_toggle_set"]
+[connection signal="toggle_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" to="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="set_sfx_mute"]
+[connection signal="toggle_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" to="." method="_on_music_mute_button_toggle_set"]
+[connection signal="toggle_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" to="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="set_music_mute"]
+[connection signal="music_muted_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" to="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/MusicMuteButton" method="set_toggle" flags=6]
+[connection signal="sfx_muted_set" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" to="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioHBox/SoundMuteButton" method="set_toggle" flags=6]
+[connection signal="target_toggled_off" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController/SnackbarButtonListener" to="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/AudioMargin/AudioToggleController" method="save_audio_settings"]
+[connection signal="pressed" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/CreditsButtonMargin/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PatchNotesButtonMargin/PatchNotesButton" to="." method="_on_update_button_pressed"]
+[connection signal="pressed" from="SafeDisplayMarginController/OptionsHBox/OptionsPanel/OptionsPanelMargin/OptionsPanelHBox/CoreVBox/StickyNotesMargin/StickyNotesHBox/PrivacyPolicyButtonMargin/PrivacyPolicyButton" to="." method="_on_privacy_policy_button_pressed"]
 [connection signal="target_retoggled_on" from="CreditsAnimator/SnackbarButtonListener" to="CreditsAnimator" method="play" binds= [&"close_credits"]]
 [connection signal="target_toggled_off" from="CreditsAnimator/SnackbarButtonListener" to="CreditsAnimator" method="play" binds= [&"close_credits"]]
 [connection signal="target_toggled_on" from="CreditsAnimator/SnackbarButtonListener" to="CreditsAnimator" method="play" binds= [&"RESET"]]

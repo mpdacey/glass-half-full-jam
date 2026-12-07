@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c65eaukm72ikd"
-path="res://.godot/imported/pause_button_shade.png-3d4258af7fa4f2f7b905edd5b85645a1.ctex"
+uid="uid://cph7yiesffh3n"
+path="res://.godot/imported/odometer_wheel.png-ec3aff6503e74bb7c07818e5a4a3cd80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/drive_ui/pause_button_shade.png"
-dest_files=["res://.godot/imported/pause_button_shade.png-3d4258af7fa4f2f7b905edd5b85645a1.ctex"]
+source_file="res://textures/ui/drive/odometer_wheel.png"
+dest_files=["res://.godot/imported/odometer_wheel.png-ec3aff6503e74bb7c07818e5a4a3cd80.ctex"]
 
 [params]
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gas Half Fuel"
-config/version="v1.0.2"
+config/version="v1.0.3"
 run/main_scene="uid://kaxdymo06lyx"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -70,6 +70,7 @@ screenshot={
 [input_devices]
 
 sensors/enable_gyroscope=true
+pointing/emulate_touch_from_mouse=true
 
 [layer_names]
 

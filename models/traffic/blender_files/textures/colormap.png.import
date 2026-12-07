@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfs7rh3h5hxif"
-path="res://.godot/imported/base.png-50cb009f1391ccbd4e4a622e0a26bbf3.ctex"
+uid="uid://d5wqhsusc2t3"
+path="res://.godot/imported/colormap.png-cb9bfb9bbe7f95f17a4961dfe9ba0aea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/drive_ui/base.png"
-dest_files=["res://.godot/imported/base.png-50cb009f1391ccbd4e4a622e0a26bbf3.ctex"]
+source_file="res://models/traffic/blender_files/textures/colormap.png"
+dest_files=["res://.godot/imported/colormap.png-cb9bfb9bbe7f95f17a4961dfe9ba0aea.ctex"]
 
 [params]
 

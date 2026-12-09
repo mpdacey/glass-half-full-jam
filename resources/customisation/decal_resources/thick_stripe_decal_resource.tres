@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_jtimp")
-texture_image = ExtResource("2_jtimp")
+preview_image = ExtResource("2_jtimp")
 decal_name = &"Thick Stripe"
 price = 1000
 texture_array_index = 2

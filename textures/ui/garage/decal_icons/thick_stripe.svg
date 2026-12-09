@@ -24,12 +24,12 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="mm"
      showgrid="false"
-     inkscape:zoom="0.73851711"
-     inkscape:cx="75.150594"
-     inkscape:cy="276.22921"
+     inkscape:zoom="0.36925856"
+     inkscape:cx="-23.019101"
+     inkscape:cy="70.411368"
      inkscape:window-width="1920"
      inkscape:window-height="1009"
-     inkscape:window-x="-8"
+     inkscape:window-x="1912"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1" />
@@ -41,20 +41,20 @@
      id="layer1">
     <path
        id="rect234"
-       style="fill:#660000;fill-rule:evenodd;stroke-width:0.323251;stroke-linejoin:round;fill-opacity:1"
-       d="m 43.82612,-0.50666057 7.752668,0 L 9.5259794,140.59824 H 1.7733113 Z"
+       style="fill:#660000;fill-opacity:1;fill-rule:evenodd;stroke-width:0.323445;stroke-linejoin:round"
+       d="M 45.16167,1.185738 48.812186,5.7348499 4.2642941,139.09564 0.61377745,134.54654 Z"
        sodipodi:nodetypes="ccccc"
        inkscape:label="stripe-2" />
     <path
        id="path1022"
-       style="fill:#e60000;fill-rule:evenodd;stroke-width:0.323;stroke-linejoin:round;fill-opacity:1;stroke-dasharray:none"
-       d="m 55.892861,-0.50666057 30.323235,0 L 44.163287,140.59824 H 13.840052 Z"
+       style="fill:#e60000;fill-opacity:1;fill-rule:evenodd;stroke-width:0.323193;stroke-linejoin:round;stroke-dasharray:none"
+       d="M 52.151578,6.1626571 H 84.273955 L 39.726062,139.52345 H 7.6036846 Z"
        sodipodi:nodetypes="ccccc"
        inkscape:label="stripe-1" />
     <path
        id="path1030"
-       style="fill:#660000;fill-rule:evenodd;stroke-width:0.323251;stroke-linejoin:round;fill-opacity:1"
-       d="m 90.400306,-0.50666057 h 7.752668 L 56.100165,140.59824 h -7.752668 z"
+       style="fill:#660000;fill-opacity:1;fill-rule:evenodd;stroke-width:0.323445;stroke-linejoin:round"
+       d="M 89.937069,5.7348499 99.759891,0.70688452 55.211992,134.06768 l -9.822816,5.02796 z"
        sodipodi:nodetypes="ccccc"
        inkscape:label="stripe-2" />
   </g>

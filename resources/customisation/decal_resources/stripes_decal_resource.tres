@@ -5,8 +5,7 @@
 
 [resource]
 script = ExtResource("1_u3sje")
-texture_image = ExtResource("2_u3sje")
+preview_image = ExtResource("2_u3sje")
 decal_name = &"Stripes"
-price = 10000
 texture_array_index = 1
 metadata/_custom_type_script = "uid://dmj1oex8tms8x"

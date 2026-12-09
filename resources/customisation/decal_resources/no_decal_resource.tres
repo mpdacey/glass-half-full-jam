@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_4ivlw")
-texture_image = ExtResource("2_ax23u")
+preview_image = ExtResource("2_ax23u")
 decal_name = &"None"
 price = 0
 metadata/_custom_type_script = "uid://dmj1oex8tms8x"

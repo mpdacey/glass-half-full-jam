@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://8gfk5tuie1rm"]
+
+[ext_resource type="Shader" uid="uid://bv2apxuovotim" path="res://shader/spray_can_canvas_shader.gdshader" id="1_1scww"]
+[ext_resource type="Texture2D" uid="uid://bomjr4n5igsn3" path="res://textures/material_textures/vehicles/decal_colormap.png" id="2_w5jn2"]
+
+[resource]
+shader = ExtResource("1_1scww")
+shader_parameter/color_map_texture = ExtResource("2_w5jn2")
+shader_parameter/color_segment_size = Vector2(16, 4)
+shader_parameter/segment_offset = Vector2(0, -0.5)

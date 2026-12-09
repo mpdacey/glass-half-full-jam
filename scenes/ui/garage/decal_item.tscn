@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dlbm7bt08lqjj"]
+
+[ext_resource type="Script" uid="uid://cauk3bag3dwys" path="res://scripts/garage/decal_item_controller.gd" id="1_hcr2v"]
+[ext_resource type="Material" uid="uid://8gfk5tuie1rm" path="res://materials/ui_materials/decal_texture_material.tres" id="2_hcr2v"]
+[ext_resource type="Texture2D" uid="uid://cegiyvcw3m35j" path="res://textures/ui/garage/decal_icons/none.svg" id="3_vibl5"]
+[ext_resource type="Script" uid="uid://lc0hbfd2yi4a" path="res://scripts/garage/carousel_item_size_controller.gd" id="5_c3x6q"]
+[ext_resource type="Script" uid="uid://lu4gei6pype6" path="res://scripts/global/global_signal_interfacer.gd" id="6_1qug2"]
+[ext_resource type="Texture2D" uid="uid://cgq5rwcxcx46v" path="res://textures/ui/garage/decal_check.svg" id="6_cutg3"]
+[ext_resource type="Texture2D" uid="uid://dpo122enaud0x" path="res://textures/ui/garage/decal_outline.svg" id="6_ltqm5"]
+
+[sub_resource type="Curve" id="Curve_t73tu"]
+_data = [Vector2(0, 0.04040408), 0.0, 0.0, 0, 0, Vector2(0.95149255, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="DecalItem" type="MarginContainer" unique_id=1932031658 node_paths=PackedStringArray("decal_texture_rect", "selected_check_rect")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1136.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_hcr2v")
+decal_texture_rect = NodePath("DecalTextureMargin/DecalTextureRect")
+selected_check_rect = NodePath("DecalTextureMargin/CheckMargin/CheckTexture")
+
+[node name="DecalTextureMargin" type="MarginContainer" parent="." unique_id=812337493]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 48
+
+[node name="DecalTextureRect" type="TextureRect" parent="DecalTextureMargin" unique_id=1142689778]
+self_modulate = Color(1, 0, 0, 1)
+material = ExtResource("2_hcr2v")
+instance_shader_parameters/paint_offset = Vector2(0.1875, 0.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7825, 0.825)
+texture = ExtResource("3_vibl5")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DecalBorderRect" type="TextureRect" parent="DecalTextureMargin" unique_id=1832991245]
+layout_mode = 2
+texture = ExtResource("6_ltqm5")
+expand_mode = 4
+
+[node name="PaintCanSizeController" type="Node" parent="DecalTextureMargin" unique_id=1928977441]
+script = ExtResource("5_c3x6q")
+growth_curve = SubResource("Curve_t73tu")
+curve_radius = 300.0
+metadata/_custom_type_script = "uid://lc0hbfd2yi4a"
+
+[node name="CheckMargin" type="MarginContainer" parent="DecalTextureMargin" unique_id=1909671719]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="CheckTexture" type="TextureRect" parent="DecalTextureMargin/CheckMargin" unique_id=132394351]
+visible = false
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("6_cutg3")
+expand_mode = 1
+
+[node name="DecalPaintAppliedListener" type="Node" parent="." unique_id=812970172]
+script = ExtResource("6_1qug2")
+global_signal_name = &"decal_paint_applied"
+metadata/_custom_type_script = "uid://lu4gei6pype6"
+
+[node name="DecalDesignAppliedListener" type="Node" parent="." unique_id=519399040]
+script = ExtResource("6_1qug2")
+global_signal_name = &"decal_design_applied"
+metadata/_custom_type_script = "uid://lu4gei6pype6"
+
+[connection signal="global_signal_emitted_with_value" from="DecalPaintAppliedListener" to="." method="_on_decal_paint_applied"]
+[connection signal="global_signal_emitted_with_value" from="DecalDesignAppliedListener" to="." method="_on_decal_design_applied"]

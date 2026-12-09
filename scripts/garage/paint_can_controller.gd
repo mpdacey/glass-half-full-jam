@@ -17,7 +17,6 @@ const PAINT_UV_OFFSET_KEY = "paint_offset"
 @export_group("Node References")
 @export var texture_rect: TextureRect
 
-
 func _on_paint_applied_signal_emitted(applied_paint: StringName) -> void:
 	if applied_paint == paint.paint_name:
 		texture_rect.texture = opened_lid_texture

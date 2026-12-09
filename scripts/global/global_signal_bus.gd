@@ -32,6 +32,8 @@ signal time_timed_out
 #region Garage
 signal spray_button_pressed(paint_name: StringName)
 signal paint_applied(paint_name: StringName)
+signal decal_paint_applied(paint_name: StringName)
+signal decal_design_applied(paint_name: StringName)
 #endregion
 
 signal snackbar_button_pressed(button_type: SnackbarUIController.SnackbarButtonType)

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100mm"
+   height="100mm"
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg9098"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="decal_check.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview9100"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="1.0444209"
+     inkscape:cx="192.92988"
+     inkscape:cy="267.13368"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs9095" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <circle
+       style="fill:#252525;fill-opacity:0.49303618;fill-rule:evenodd;stroke-width:0.323001;stroke-linejoin:round"
+       id="path11317"
+       cx="50.286037"
+       cy="50.286037"
+       r="39.899502" />
+    <path
+       id="path9634"
+       style="fill:#ffffff;fill-rule:evenodd;stroke-width:0.323581;stroke-linejoin:round;fill-opacity:1"
+       d="M 50.000049 0.022220866 A 49.97768 49.97768 0 0 0 0.022220866 50.000049 A 49.97768 49.97768 0 0 0 50.000049 99.977877 A 49.97768 49.97768 0 0 0 99.977877 50.000049 A 49.97768 49.97768 0 0 0 50.000049 0.022220866 z M 50.000049 12.740824 A 37.259346 37.259346 0 0 1 87.259273 50.000049 A 37.259346 37.259346 0 0 1 50.000049 87.259273 A 37.259346 37.259346 0 0 1 12.740824 50.000049 A 37.259346 37.259346 0 0 1 50.000049 12.740824 z " />
+  </g>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="check">
+    <path
+       style="fill:#ffffff;fill-opacity:1;fill-rule:evenodd;stroke-width:0.323001;stroke-linejoin:round"
+       d="M 48.590654,83.472291 18.609393,48.978279 36.094995,41.521498 48.713622,64.115295 72.49119,11.578575 86.633266,35.575503"
+       id="path11255"
+       sodipodi:nodetypes="cccccc" />
+  </g>
+</svg>

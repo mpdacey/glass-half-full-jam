@@ -1,8 +1,19 @@
+@tool
 extends Control
 class_name DecalItemController
 
-@export var paint_resource: PaintResource
-@export var decal_resource: DecalResource
+@export var paint_resource: PaintResource :
+	set(value):
+		paint_resource = value
+		decal_texture_rect.set_instance_shader_parameter(
+			PaintCanController.PAINT_UV_OFFSET_KEY,
+			paint_resource.shader_uv_offset
+		)
+
+@export var decal_resource: DecalResource :
+	set(value):
+		decal_resource = value
+		decal_texture_rect.texture = decal_resource.preview_image
 
 @export var sets_decal_paint: bool
 

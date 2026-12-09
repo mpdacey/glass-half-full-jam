@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DecalResource" format=3 uid="uid://dp2n667extc0u"]
+
+[ext_resource type="Script" uid="uid://dmj1oex8tms8x" path="res://scripts/resource_scripts/decal_resource_script.gd" id="1_jtimp"]
+[ext_resource type="Texture2D" uid="uid://dsnfos61vwthc" path="res://textures/ui/garage/decal_icons/thick_stripe.svg" id="2_jtimp"]
+
+[resource]
+script = ExtResource("1_jtimp")
+texture_image = ExtResource("2_jtimp")
+decal_name = &"Thick Stripe"
+price = 1000
+texture_array_index = 2
+metadata/_custom_type_script = "uid://dmj1oex8tms8x"

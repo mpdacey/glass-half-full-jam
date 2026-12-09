@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="300mm"
+   height="300mm"
+   viewBox="0 0 300 300"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="decal_icon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.065276308"
+     inkscape:cx="-758.31495"
+     inkscape:cy="1302.157"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect2240"
+       style="display:inline;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;stroke-dasharray:none;stroke-opacity:1"
+       d="M 47.611047 0.71675212 C 21.223524 0.71675212 -0.019637044 21.959913 -0.019637044 48.347437 L -0.019637044 252.59337 C -0.019637044 278.98089 21.223524 300.22457 47.611047 300.22457 L 252.59337 300.22457 C 278.98089 300.22457 300.22457 278.98089 300.22457 252.59337 L 300.22457 48.347437 C 300.22457 21.959913 278.98089 0.71675212 252.59337 0.71675212 L 47.611047 0.71675212 z M 68.671261 28.435474 L 230.83656 28.435474 C 253.84772 28.435474 272.37304 46.960786 272.37304 69.971956 L 272.37304 126.26464 L 152.42739 126.26464 C 103.02271 126.19607 58.855647 181.26106 27.134778 221.89808 L 27.134778 69.971956 C 27.134778 46.960786 45.66009 28.435474 68.671261 28.435474 z " />
+  </g>
+</svg>

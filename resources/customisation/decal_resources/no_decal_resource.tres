@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecalResource" format=3 uid="uid://cktiavxu4ge8"]
+
+[ext_resource type="Script" uid="uid://dmj1oex8tms8x" path="res://scripts/resource_scripts/decal_resource_script.gd" id="1_4ivlw"]
+[ext_resource type="Texture2D" uid="uid://cegiyvcw3m35j" path="res://textures/ui/garage/decal_icons/none.svg" id="2_ax23u"]
+
+[resource]
+script = ExtResource("1_4ivlw")
+texture_image = ExtResource("2_ax23u")
+decal_name = &"None"
+price = 0
+metadata/_custom_type_script = "uid://dmj1oex8tms8x"

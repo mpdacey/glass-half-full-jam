@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100mm"
+   height="140mm"
+   viewBox="0 0 100 140"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.2.1 (9c6d41e410, 2022-07-14)"
+   sodipodi:docname="stripes.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     showgrid="false"
+     inkscape:zoom="0.52221046"
+     inkscape:cx="123.51342"
+     inkscape:cy="210.64304"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect234"
+       style="fill:#ff0000;fill-rule:evenodd;stroke-width:0.323251;stroke-linejoin:round;fill-opacity:1"
+       d="m 43.82612,-0.50666057 22.799713,0 L 24.573024,140.59824 H 1.7733113 Z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="stripe-2" />
+    <path
+       id="path1022"
+       style="fill:#ff0000;fill-rule:evenodd;stroke-width:0.323251;stroke-linejoin:round;fill-opacity:1"
+       d="M 75.239062,-0.50666057 H 98.038775 L 55.985966,140.59824 H 33.186253 Z"
+       sodipodi:nodetypes="ccccc"
+       inkscape:label="stripe-1" />
+  </g>
+</svg>

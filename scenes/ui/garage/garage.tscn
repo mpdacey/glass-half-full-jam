@@ -36,7 +36,11 @@
 [ext_resource type="AudioStream" uid="uid://volt8y5ffjof" path="res://audio/sfx/ui/garage/paint/spray_tick_1.ogg" id="31_yuxmy"]
 [ext_resource type="AudioStream" uid="uid://dw7vmj7seo524" path="res://audio/sfx/ui/garage/shutter_open.ogg" id="32_5tpxy"]
 [ext_resource type="AudioStream" uid="uid://br7c3k3h1tpvf" path="res://audio/sfx/ui/garage/paint/spray_tick_2.ogg" id="32_eqemn"]
+[ext_resource type="PackedScene" uid="uid://dlbm7bt08lqjj" path="res://scenes/ui/garage/decal_item.tscn" id="32_owd1n"]
 [ext_resource type="AudioStream" uid="uid://c1yqwx4jrka33" path="res://audio/sfx/ui/garage/paint/spray_tick_3.ogg" id="33_7tpbr"]
+[ext_resource type="Resource" uid="uid://cktiavxu4ge8" path="res://resources/customisation/decal_resources/no_decal_resource.tres" id="33_12dj6"]
+[ext_resource type="Resource" uid="uid://da4cy7qfeirgd" path="res://resources/customisation/decal_resources/stripes_decal_resource.tres" id="34_yuxmy"]
+[ext_resource type="Resource" uid="uid://dp2n667extc0u" path="res://resources/customisation/decal_resources/thick_stripe_decal_resource.tres" id="35_eqemn"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_68yga"]
 top_radius = 2.0444336
@@ -468,6 +472,7 @@ script = ExtResource("4_6thhw")
 platform = NodePath("../../SubViewportContainer/SubViewport/Node3D/PlatformPivot")
 
 [node name="PaintSelector" type="Control" parent="CoreGarageUI/GarageVBox" unique_id=1191966476 node_paths=PackedStringArray("player_car_mesh", "general_particles", "paint_particles", "carousel_controller")]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
@@ -564,6 +569,172 @@ layout_mode = 2
 paint = ExtResource("25_7tpbr")
 
 [node name="CarouselSoundManager" parent="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer" index="2" unique_id=1864483248]
+scrolling_sfx = ExtResource("28_b8e55")
+hovered_sfx = ExtResource("29_p278u")
+selected_sfx = ExtResource("30_12dj6")
+ticks_sfxs = Array[AudioStream]([ExtResource("31_yuxmy"), ExtResource("32_eqemn"), ExtResource("33_7tpbr")])
+
+[node name="DecalSelector" type="Control" parent="CoreGarageUI/GarageVBox" unique_id=1788259794]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+
+[node name="DecalDesignSelectorMargin" type="MarginContainer" parent="CoreGarageUI/GarageVBox/DecalSelector" unique_id=1514341964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 800
+
+[node name="DecalDesignCarouselContainer" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin" unique_id=1159292048 instance=ExtResource("5_7vs20")]
+layout_mode = 2
+
+[node name="DecalDesign" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(1159292048, 1210893658) index="0" unique_id=1895777168 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+decal_resource = ExtResource("33_12dj6")
+
+[node name="DecalDesign2" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(1159292048, 1210893658) index="1" unique_id=1454293883 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+decal_resource = ExtResource("34_yuxmy")
+
+[node name="DecalDesign3" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(1159292048, 1210893658) index="2" unique_id=1309662013 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+offset_transform_enabled = true
+decal_resource = ExtResource("35_eqemn")
+
+[node name="CarouselSoundManager" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer" index="2" unique_id=1864483248]
+scrolling_sfx = ExtResource("28_b8e55")
+hovered_sfx = ExtResource("29_p278u")
+selected_sfx = ExtResource("30_12dj6")
+ticks_sfxs = Array[AudioStream]([ExtResource("31_yuxmy"), ExtResource("32_eqemn"), ExtResource("33_7tpbr")])
+
+[node name="DecalPaintSelectorMargin" type="MarginContainer" parent="CoreGarageUI/GarageVBox/DecalSelector" unique_id=959957618]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_bottom = 800
+
+[node name="DecalPaintCarouselContainer" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin" unique_id=60898886 instance=ExtResource("5_7vs20")]
+layout_mode = 2
+
+[node name="DecalPaint" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="0" unique_id=1570897815 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("8_0a6yr")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint2" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="1" unique_id=598618592 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("9_cn0j1")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint3" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="2" unique_id=456641900 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("10_anajk")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint4" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="3" unique_id=1649986510 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("11_o66mb")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint5" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="4" unique_id=1827497157 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("12_ocg71")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint6" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="5" unique_id=1321068489 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("13_srbqb")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint7" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="6" unique_id=852859871 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("14_3qrdu")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint8" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="7" unique_id=2008052631 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("15_5tpxy")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint9" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="8" unique_id=1321262437 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("16_ok80w")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint10" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="9" unique_id=800006451 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("17_gpa8b")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint11" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="10" unique_id=1931555003 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("18_4st6w")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint12" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="11" unique_id=465937890 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("19_owd1n")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint13" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="12" unique_id=1635401511 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("20_b8e55")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint14" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="13" unique_id=765177230 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("21_p278u")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint15" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="14" unique_id=2030200975 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("22_12dj6")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint16" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="15" unique_id=824898249 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("23_yuxmy")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint17" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="16" unique_id=2011348194 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("24_eqemn")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="DecalPaint18" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer/CarouselHBox/CarouselItems" parent_id_path=PackedInt32Array(60898886, 1210893658) index="17" unique_id=1211855277 instance=ExtResource("32_owd1n")]
+layout_mode = 2
+paint_resource = ExtResource("25_7tpbr")
+decal_resource = ExtResource("34_yuxmy")
+sets_decal_paint = true
+
+[node name="CarouselSoundManager" parent="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer" index="2" unique_id=1864483248]
 scrolling_sfx = ExtResource("28_b8e55")
 hovered_sfx = ExtResource("29_p278u")
 selected_sfx = ExtResource("30_12dj6")
@@ -666,6 +837,10 @@ bus = &"SFX"
 [connection signal="carousel_scrolling_started" from="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer" to="CoreGarageUI/GarageVBox/PaintSelector" method="_on_carousel_scrolling_started"]
 [connection signal="item_hovered" from="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer" to="CoreGarageUI/GarageVBox/PaintSelector" method="_on_carousel_item_hovered"]
 [connection signal="item_selected" from="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer" to="CoreGarageUI/GarageVBox/PaintSelector" method="_on_carousel_item_selected"]
+[connection signal="carousel_scrolling_ended" from="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer" to="CoreGarageUI/GarageVBox/DecalSelector" method="_on_carousel_scrolling_ended"]
+[connection signal="carousel_scrolling_started" from="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer" to="CoreGarageUI/GarageVBox/DecalSelector" method="_on_carousel_scrolling_started"]
+[connection signal="item_hovered" from="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer" to="CoreGarageUI/GarageVBox/DecalSelector" method="_on_carousel_item_hovered"]
+[connection signal="item_selected" from="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer" to="CoreGarageUI/GarageVBox/DecalSelector" method="_on_carousel_item_selected"]
 [connection signal="hidden" from="CoreGarageUI/VisibilityListener" to="CoreGarageUI/SubViewportContainer/SubViewport/Node3D/PlatformPivot" method="set_sleeping" binds= [true]]
 [connection signal="shown" from="CoreGarageUI/VisibilityListener" to="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer" method="ready_carousel"]
 [connection signal="shown" from="CoreGarageUI/VisibilityListener" to="CoreGarageUI/SubViewportContainer/SubViewport/Node3D/PlatformPivot" method="set_sleeping" binds= [false]]
@@ -674,3 +849,5 @@ bus = &"SFX"
 
 [editable path="CoreGarageUI/SubViewportContainer/SubViewport/Node3D/PlatformPivot/Stallion"]
 [editable path="CoreGarageUI/GarageVBox/PaintSelector/PaintSelectorMargin/PaintCarouselContainer"]
+[editable path="CoreGarageUI/GarageVBox/DecalSelector/DecalDesignSelectorMargin/DecalDesignCarouselContainer"]
+[editable path="CoreGarageUI/GarageVBox/DecalSelector/DecalPaintSelectorMargin/DecalPaintCarouselContainer"]
